@@ -1,12 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KHLN3NSD');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AWS Analytics Lab — Valesca Bravo 2026</title>
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <meta name="description" content="Interactive AWS Analytics Lab. Master AWS fundamentals, compute, storage, data pipelines, architectures, costs, and real-world cases with GDPR-focused guidance for the Irish/EU market." />
+  <meta property="og:title" content="AWS Analytics Lab — Valesca Bravo 2026" />
+  <meta property="og:description" content="Interactive AWS Analytics Lab. Master AWS fundamentals, compute, storage, data pipelines, architectures, costs, and real-world cases." />
+  <meta property="og:type" content="website" />
+  
+  <!-- ✅ Stable CDN for React 18 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js" crossorigin></script>
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <script>
@@ -102,1292 +116,1300 @@
   </style>
 </head>
 <body>
-<div id="root"></div>
-<script type="text/babel">
-const { useState, useCallback } = React;
 
-/* ══════════════════════════════════════════════
-   BASE COMPONENTS
-══════════════════════════════════════════════ */
-const Badge = ({children, color='teal'}) => {
-  const colors = {
-    teal:'background:rgba(19,214,193,.15);color:#13d6c1;border:1px solid rgba(19,214,193,.3)',
-    navy:'background:rgba(29,8,94,.6);color:#9d97cc;border:1px solid rgba(157,151,204,.25)',
-    orange:'background:rgba(255,153,0,.1);color:#ff9900;border:1px solid rgba(255,153,0,.3)',
-    red:'background:rgba(239,68,68,.1);color:#fca5a5;border:1px solid rgba(239,68,68,.3)',
-    green:'background:rgba(16,185,129,.1);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)',
-    purple:'background:rgba(199,146,234,.1);color:#c792ea;border:1px solid rgba(199,146,234,.3)',
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KHLN3NSD"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="root"></div>
+  <script type="text/babel">
+  const { useState, useCallback } = React;
+
+  /* ══════════════════════════════════════════════
+     BASE COMPONENTS
+  ══════════════════════════════════════════════ */
+  const Badge = ({children, color='teal'}) => {
+    const colors = {
+      teal:'background:rgba(19,214,193,.15);color:#13d6c1;border:1px solid rgba(19,214,193,.3)',
+      navy:'background:rgba(29,8,94,.6);color:#9d97cc;border:1px solid rgba(157,151,204,.25)',
+      orange:'background:rgba(255,153,0,.1);color:#ff9900;border:1px solid rgba(255,153,0,.3)',
+      red:'background:rgba(239,68,68,.1);color:#fca5a5;border:1px solid rgba(239,68,68,.3)',
+      green:'background:rgba(16,185,129,.1);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)',
+      purple:'background:rgba(199,146,234,.1);color:#c792ea;border:1px solid rgba(199,146,234,.3)',
+    };
+    return <span style={{display:'inline-block',borderRadius:'5px',padding:'.15rem .5rem',fontSize:'.72rem',fontFamily:'DM Mono,monospace',fontWeight:600,...Object.fromEntries(colors[color].split(';').map(s=>{const[k,v]=s.split(':');return[k.trim().replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),v?.trim()]}))}}>{children}</span>;
   };
-  return <span style={{display:'inline-block',borderRadius:'5px',padding:'.15rem .5rem',fontSize:'.72rem',fontFamily:'DM Mono,monospace',fontWeight:600,...Object.fromEntries(colors[color].split(';').map(s=>{const[k,v]=s.split(':');return[k.trim().replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),v?.trim()]}))}}>{children}</span>;
-};
 
-const CostBadge = ({label}) => (
-  <span className="cost-badge">💰 {label}</span>
-);
+  const CostBadge = ({label}) => (
+    <span className="cost-badge">💰 {label}</span>
+  );
 
-const Analogy = ({text}) => (
-  <div className="analogy-box">
-    <span style={{color:'#13d6c1',fontWeight:600,fontSize:'.75rem',letterSpacing:'.06em',textTransform:'uppercase',marginRight:'.5rem'}}>💡 Analogy</span>
-    {text}
-  </div>
-);
+  const Analogy = ({text}) => (
+    <div className="analogy-box">
+      <span style={{color:'#13d6c1',fontWeight:600,fontSize:'.75rem',letterSpacing:'.06em',textTransform:'uppercase',marginRight:'.5rem'}}>💡 Analogy</span>
+      {text}
+    </div>
+  );
 
-const Err = ({text}) => (
-  <div className="error-box">
-    <span style={{fontWeight:700,marginRight:'.4rem'}}>⚠ Common mistake:</span>{text}
-  </div>
-);
+  const Err = ({text}) => (
+    <div className="error-box">
+      <span style={{fontWeight:700,marginRight:'.4rem'}}>⚠ Common mistake:</span>{text}
+    </div>
+  );
 
-const Tip = ({text}) => (
-  <div className="tip-box">
-    <span style={{fontWeight:700,marginRight:'.4rem'}}>✓ Best practice:</span>{text}
-  </div>
-);
+  const Tip = ({text}) => (
+    <div className="tip-box">
+      <span style={{fontWeight:700,marginRight:'.4rem'}}>✓ Best practice:</span>{text}
+    </div>
+  );
 
-const SectionTitle = ({children}) => (
-  <h2 style={{fontSize:'1.05rem',fontWeight:700,color:'#e8e6f0',marginBottom:'.85rem',paddingBottom:'.45rem',borderBottom:'1px solid #1e1b46',letterSpacing:'.02em'}}>{children}</h2>
-);
+  const SectionTitle = ({children}) => (
+    <h2 style={{fontSize:'1.05rem',fontWeight:700,color:'#e8e6f0',marginBottom:'.85rem',paddingBottom:'.45rem',borderBottom:'1px solid #1e1b46',letterSpacing:'.02em'}}>{children}</h2>
+  );
 
-const SubTitle = ({children}) => (
-  <h3 style={{fontSize:'.9rem',fontWeight:700,color:'#13d6c1',marginBottom:'.6rem',marginTop:'.85rem',letterSpacing:'.03em'}}>{children}</h3>
-);
+  const SubTitle = ({children}) => (
+    <h3 style={{fontSize:'.9rem',fontWeight:700,color:'#13d6c1',marginBottom:'.6rem',marginTop:'.85rem',letterSpacing:'.03em'}}>{children}</h3>
+  );
 
-/* ══════════════════════════════════════════════
-   TABS CONFIG
-══════════════════════════════════════════════ */
-const TABS = [
-  {id:'fundamentals', label:'Fundamentals'},
-  {id:'compute',      label:'Compute'},
-  {id:'storage',      label:'Storage & Data'},
-  {id:'pipeline',     label:'Data Pipeline'},
-  {id:'architectures',label:'Architectures'},
-  {id:'costs',        label:'Costs'},
-  {id:'cases',        label:'Real Cases'},
-  {id:'cheatsheet',   label:'Cheat Sheet'},
-  {id:'quiz',         label:'Quiz'},
-];
-
-/* ══════════════════════════════════════════════
-   PHASE 2 — FUNDAMENTALS + COMPUTE
-══════════════════════════════════════════════ */
-
-/* ── TAB: FUNDAMENTALS ── */
-function TabFundamentals() {
-  const [rmSide, setRmSide] = useState(null);
-  const concepts = [
-    {id:'regions', title:'Regions & Availability Zones', icon:'🌍',
-     analogy:'A Region is a country where AWS operates data centers. An AZ is a separate building in that country — connected by private fiber, but physically apart so a fire in one doesn\'t affect the other.',
-     body:'AWS has 34 launched regions globally, each containing 2–6 Availability Zones. Ireland sits in eu-west-1 (Dublin) — the primary region for GDPR-compliant EU workloads. Latency between AZs in the same region is <2ms, making cross-AZ replication practical.',
-     cost:'Free to use regions. Data transfer between AZs ~$0.01/GB.',
-     error:'Deploying all resources in a single AZ. One power outage = full outage. Always distribute across ≥2 AZs.',
-     tip:'For GDPR: keep data in eu-west-1 or eu-central-1 (Frankfurt). Enable GuardDuty per region — it is regional by default.',
-     arn:'arn:aws:s3:::my-bucket (global)\narn:aws:ec2:eu-west-1:123456789012:instance/i-abc'},
-    {id:'iam', title:'IAM — Identity & Access Management', icon:'🔑',
-     analogy:'IAM is your company\'s HR + security badge system. Users are employees, Roles are job titles with specific permissions, Policies are the written rules of what each badge allows. The principle of least privilege means giving each person only the badge that opens the doors they actually need today.',
-     body:'IAM controls who can do what on which AWS resource. It is the most critical AWS service — a misconfigured S3 bucket policy has caused most major cloud data breaches. IAM is free and global (not regional).',
-     cost:'Free. Zero cost.',
-     error:'Attaching AdministratorAccess to a Lambda function or EC2 instance profile "just to make it work." Use specific policies: s3:GetObject on arn:aws:s3:::bucket-name/* only.',
-     tip:'Enable MFA on the root account immediately. Create individual IAM users — never use root for daily operations. Use IAM Roles for service-to-service access, never hardcode credentials.',
-     arn:'arn:aws:iam::123456789012:user/valesca\narn:aws:iam::123456789012:role/LambdaS3ReadRole'},
-    {id:'arns', title:'ARNs — Amazon Resource Names', icon:'🔖',
-     analogy:'An ARN is a postal address for any AWS resource. Just as a full address includes country, city, street, and number, an ARN includes partition, service, region, account ID, and resource ID.',
-     body:'Format: arn:partition:service:region:account-id:resource\nPartition is always "aws" in standard regions, "aws-cn" in China.\nRegion is empty for global services like IAM and S3.\nUsed in every policy, CloudFormation template, and CLI command.',
-     cost:'Free — just an identifier.',
-     error:'Wildcards in IAM policies: "Resource": "*" on s3:DeleteObject grants delete on every bucket in the account.',
-     tip:'Use exact ARNs in production policies. Reserve wildcards for development. Tag resources consistently — ARNs alone don\'t carry cost attribution.',
-     arn:'arn:aws:lambda:eu-west-1:123456789012:function:my-fn\narn:aws:dynamodb:eu-west-1:123456789012:table/orders'},
-    {id:'shared', title:'Shared Responsibility Model', icon:'🤝',
-     analogy:'AWS is your cloud landlord. They maintain the building (hardware, network, physical security, hypervisor). You are responsible for what you put inside your apartment: who has a key, what\'s on the shelves, whether you lock the door.',
-     body:'AWS manages: physical infrastructure, hypervisor, managed service internals (e.g., RDS OS patching).\nYou manage: OS config on EC2, application code, IAM policies, data encryption at rest and in transit, network ACLs, security groups.',
-     cost:'Free concept — but misunderstanding it causes costly breaches.',
-     error:'Assuming AWS encrypts your S3 data by default. AWS provides the mechanism (SSE-S3, SSE-KMS), but you must enable it. Same for VPC security groups — default is closed, but "open to 0.0.0.0/0" is one misconfiguration away.',
-     tip:'For GDPR compliance: you own data classification, retention policies, and breach notification — AWS can\'t do this for you. Use AWS Config to audit configuration compliance continuously.',
-     arn:'No ARN — this is a governance model, not a resource.'},
-  ];
-  const rmOptions = [
-    {side:'aws', label:'AWS Manages', color:'#ff9900', items:['Physical hardware & data centers','Network infrastructure','Hypervisor & virtualization','Managed service OS (RDS, ElastiCache)','Foundational compute, storage, networking']},
-    {side:'customer', label:'You Manage', color:'#13d6c1', items:['EC2 OS updates & patches','Application code & dependencies','IAM users, roles, and policies','Data encryption at rest & in transit','Network config: VPCs, SGs, NACLs','GDPR data classification & retention']},
+  /* ══════════════════════════════════════════════
+     TABS CONFIG
+  ══════════════════════════════════════════════ */
+  const TABS = [
+    {id:'fundamentals', label:'Fundamentals'},
+    {id:'compute',      label:'Compute'},
+    {id:'storage',      label:'Storage & Data'},
+    {id:'pipeline',     label:'Data Pipeline'},
+    {id:'architectures',label:'Architectures'},
+    {id:'costs',        label:'Costs'},
+    {id:'cases',        label:'Real Cases'},
+    {id:'cheatsheet',   label:'Cheat Sheet'},
+    {id:'quiz',         label:'Quiz'},
   ];
 
-  return (
-    <div className="fade-up">
-      <SectionTitle>AWS Fundamentals</SectionTitle>
-      <p style={{color:'#8b86a8',fontSize:'.84rem',marginBottom:'1.2rem'}}>Core concepts before touching any AWS service. Get these wrong and every architecture decision downstream will be compromised.</p>
+  /* ══════════════════════════════════════════════
+     PHASE 2 — FUNDAMENTALS + COMPUTE
+  ══════════════════════════════════════════════ */
 
-      {/* Shared Responsibility Visual */}
-      <div className="card" style={{marginBottom:'1.2rem'}}>
-        <SubTitle>Shared Responsibility Model</SubTitle>
-        <p style={{fontSize:'.82rem',color:'#8b86a8',marginBottom:'.85rem'}}>Click each side to expand responsibilities.</p>
-        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'.7rem'}}>
-          {rmOptions.map(opt => (
-            <div key={opt.side} onClick={() => setRmSide(rmSide===opt.side ? null : opt.side)}
-              style={{background: rmSide===opt.side ? 'rgba(29,8,94,.5)' : '#0d0b28',border:`1px solid ${rmSide===opt.side ? opt.color : '#1e1b46'}`,borderRadius:8,padding:'.85rem',cursor:'pointer',transition:'all .2s'}}>
-              <div style={{fontWeight:700,color:opt.color,fontSize:'.84rem',marginBottom:'.5rem'}}>{opt.label}</div>
-              {rmSide===opt.side && (
-                <ul style={{listStyle:'none',display:'flex',flexDirection:'column',gap:'.3rem'}}>
-                  {opt.items.map((item,i) => (
-                    <li key={i} style={{fontSize:'.78rem',color:'#c8c5e0',display:'flex',gap:'.4rem'}}>
-                      <span style={{color:opt.color,flexShrink:0}}>▸</span>{item}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {rmSide!==opt.side && <div style={{fontSize:'.76rem',color:'#3a3660'}}>Click to expand →</div>}
+  /* ── TAB: FUNDAMENTALS ── */
+  function TabFundamentals() {
+    const [rmSide, setRmSide] = useState(null);
+    const concepts = [
+      {id:'regions', title:'Regions & Availability Zones', icon:'🌍',
+       analogy:'A Region is a country where AWS operates data centres. An AZ is a separate building in that country — connected by private fibre, but physically apart so a fire in one doesn\'t affect the other.',
+       body:'AWS has 34 launched regions globally, each containing 2–6 Availability Zones. Ireland sits in eu-west-1 (Dublin) — the primary region for GDPR-compliant EU workloads. Latency between AZs in the same region is <2ms, making cross-AZ replication practical.',
+       cost:'Free to use regions. Data transfer between AZs ~$0.01/GB.',
+       error:'Deploying all resources in a single AZ. One power outage = full outage. Always distribute across ≥2 AZs.',
+       tip:'For GDPR: keep data in eu-west-1 or eu-central-1 (Frankfurt). Enable GuardDuty per region — it is regional by default.',
+       arn:'arn:aws:s3:::my-bucket (global)\narn:aws:ec2:eu-west-1:123456789012:instance/i-abc'},
+      {id:'iam', title:'IAM — Identity & Access Management', icon:'🔑',
+       analogy:'IAM is your company\'s HR + security badge system. Users are employees, Roles are job titles with specific permissions, Policies are the written rules of what each badge allows. The principle of least privilege means giving each person only the badge that opens the doors they actually need today.',
+       body:'IAM controls who can do what on which AWS resource. It is the most critical AWS service — a misconfigured S3 bucket policy has caused most major cloud data breaches. IAM is free and global (not regional).',
+       cost:'Free. Zero cost.',
+       error:'Attaching AdministratorAccess to a Lambda function or EC2 instance profile "just to make it work." Use specific policies: s3:GetObject on arn:aws:s3:::bucket-name/* only.',
+       tip:'Enable MFA on the root account immediately. Create individual IAM users — never use root for daily operations. Use IAM Roles for service-to-service access, never hardcode credentials.',
+       arn:'arn:aws:iam::123456789012:user/valesca\narn:aws:iam::123456789012:role/LambdaS3ReadRole'},
+      {id:'arns', title:'ARNs — Amazon Resource Names', icon:'🔖',
+       analogy:'An ARN is a postal address for any AWS resource. Just as a full address includes country, city, street, and number, an ARN includes partition, service, region, account ID, and resource ID.',
+       body:'Format: arn:partition:service:region:account-id:resource\nPartition is always "aws" in standard regions, "aws-cn" in China.\nRegion is empty for global services like IAM and S3.\nUsed in every policy, CloudFormation template, and CLI command.',
+       cost:'Free — just an identifier.',
+       error:'Wildcards in IAM policies: "Resource": "*" on s3:DeleteObject grants delete on every bucket in the account.',
+       tip:'Use exact ARNs in production policies. Reserve wildcards for development. Tag resources consistently — ARNs alone don\'t carry cost attribution.',
+       arn:'arn:aws:lambda:eu-west-1:123456789012:function:my-fn\narn:aws:dynamodb:eu-west-1:123456789012:table/orders'},
+      {id:'shared', title:'Shared Responsibility Model', icon:'🤝',
+       analogy:'AWS is your cloud landlord. They maintain the building (hardware, network, physical security, hypervisor). You are responsible for what you put inside your apartment: who has a key, what\'s on the shelves, whether you lock the door.',
+       body:'AWS manages: physical infrastructure, hypervisor, managed service internals (e.g., RDS OS patching).\nYou manage: OS config on EC2, application code, IAM policies, data encryption at rest and in transit, network ACLs, security groups.',
+       cost:'Free concept — but misunderstanding it causes costly breaches.',
+       error:'Assuming AWS encrypts your S3 data by default. AWS provides the mechanism (SSE-S3, SSE-KMS), but you must enable it. Same for VPC security groups — default is closed, but "open to 0.0.0.0/0" is one misconfiguration away.',
+       tip:'For GDPR compliance: you own data classification, retention policies, and breach notification — AWS can\'t do this for you. Use AWS Config to audit configuration compliance continuously.',
+       arn:'No ARN — this is a governance model, not a resource.'},
+    ];
+    const rmOptions = [
+      {side:'aws', label:'AWS Manages', color:'#ff9900', items:['Physical hardware & data centres','Network infrastructure','Hypervisor & virtualisation','Managed service OS (RDS, ElastiCache)','Foundational compute, storage, networking']},
+      {side:'customer', label:'You Manage', color:'#13d6c1', items:['EC2 OS updates & patches','Application code & dependencies','IAM users, roles, and policies','Data encryption at rest & in transit','Network config: VPCs, SGs, NACLs','GDPR data classification & retention']},
+    ];
+
+    return (
+      <div className="fade-up">
+        <SectionTitle>AWS Fundamentals</SectionTitle>
+        <p style={{color:'#8b86a8',fontSize:'.84rem',marginBottom:'1.2rem'}}>Core concepts before touching any AWS service. Get these wrong and every architecture decision downstream will be compromised.</p>
+
+        {/* Shared Responsibility Visual */}
+        <div className="card" style={{marginBottom:'1.2rem'}}>
+          <SubTitle>Shared Responsibility Model</SubTitle>
+          <p style={{fontSize:'.82rem',color:'#8b86a8',marginBottom:'.85rem'}}>Click each side to expand responsibilities.</p>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'.7rem'}}>
+            {rmOptions.map(opt => (
+              <div key={opt.side} onClick={() => setRmSide(rmSide===opt.side ? null : opt.side)}
+                style={{background: rmSide===opt.side ? 'rgba(29,8,94,.5)' : '#0d0b28',border:`1px solid ${rmSide===opt.side ? opt.color : '#1e1b46'}`,borderRadius:8,padding:'.85rem',cursor:'pointer',transition:'all .2s'}}>
+                <div style={{fontWeight:700,color:opt.color,fontSize:'.84rem',marginBottom:'.5rem'}}>{opt.label}</div>
+                {rmSide===opt.side && (
+                  <ul style={{listStyle:'none',display:'flex',flexDirection:'column',gap:'.3rem'}}>
+                    {opt.items.map((item,i) => (
+                      <li key={i} style={{fontSize:'.78rem',color:'#c8c5e0',display:'flex',gap:'.4rem'}}>
+                        <span style={{color:opt.color,flexShrink:0}}>▸</span>{item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {rmSide!==opt.side && <div style={{fontSize:'.76rem',color:'#3a3660'}}>Click to expand →</div>}
+              </div>
+            ))}
+          </div>
+          <Analogy text="AWS is your cloud landlord. They maintain the building, you're responsible for what you put inside your apartment: who has a key, what's stored there, whether you lock the door." />
+        </div>
+
+        {/* Concept cards */}
+        {concepts.map(c => (
+          <ConceptCard key={c.id} concept={c} />
+        ))}
+
+        {/* Region map SVG */}
+        <div className="card" style={{marginTop:'1rem'}}>
+          <SubTitle>eu-west-1 (Dublin) — Your GDPR Anchor</SubTitle>
+          <svg viewBox="0 0 500 180" style={{width:'100%',maxWidth:500,display:'block',margin:'0 auto'}}>
+            <rect width="500" height="180" fill="#0d0b28" rx="10"/>
+            {/* Region box */}
+            <rect x="40" y="20" width="420" height="140" fill="none" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="6,3" rx="8"/>
+            <text x="230" y="14" fill="#ff9900" fontSize="11" textAnchor="middle" fontFamily="DM Mono,monospace">eu-west-1 Region (Dublin, Ireland)</text>
+            {/* AZ boxes */}
+            {[{x:60,az:'eu-west-1a'},{x:200,az:'eu-west-1b'},{x:340,az:'eu-west-1c'}].map((az,i) => (
+              <g key={i}>
+                <rect x={az.x} y="40" width="120" height="100" fill="rgba(29,8,94,.4)" stroke="rgba(19,214,193,.4)" strokeWidth="1" rx="6"/>
+                <text x={az.x+60} y="58" fill="#13d6c1" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace">{az.az}</text>
+                {['EC2','RDS','Lambda'].map((svc,j) => (
+                  <rect key={j} x={az.x+15} y={68+j*22} width="90" height="16" fill="rgba(19,214,193,.08)" stroke="rgba(19,214,193,.2)" rx="3"/>
+                ))}
+                {['EC2','RDS','Lambda'].map((svc,j) => (
+                  <text key={j} x={az.x+60} y={79+j*22} fill="#8b86a8" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace">{svc}</text>
+                ))}
+              </g>
+            ))}
+            {/* Arrows between AZs */}
+            <path d="M180 90 H200" stroke="#13d6c1" strokeWidth="1" markerEnd="url(#arr)" opacity=".5" strokeDasharray="3,2" className="flow-arrow"/>
+            <path d="M320 90 H340" stroke="#13d6c1" strokeWidth="1" markerEnd="url(#arr)" opacity=".5" strokeDasharray="3,2" className="flow-arrow"/>
+            <defs>
+              <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#13d6c1"/>
+              </marker>
+            </defs>
+            <text x="248" y="163" fill="#3a3660" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace">Private fibre &lt;2ms latency between AZs</text>
+          </svg>
+        </div>
+      </div>
+    );
+  }
+
+  function ConceptCard({concept: c}) {
+    const [open, setOpen] = useState(false);
+    return (
+      <div className="card" style={{marginBottom:'.8rem'}}>
+        <div onClick={() => setOpen(!open)} style={{cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <div style={{display:'flex',gap:'.6rem',alignItems:'center'}}>
+            <span style={{fontSize:'1.2rem'}}>{c.icon}</span>
+            <span style={{fontWeight:700,fontSize:'.9rem'}}>{c.title}</span>
+          </div>
+          <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontSize:'.85rem'}}>{open ? '▲' : '▼'}</span>
+        </div>
+        {open && (
+          <div style={{marginTop:'.85rem'}}>
+            <Analogy text={c.analogy} />
+            <p style={{fontSize:'.83rem',color:'#c8c5e0',marginBottom:'.7rem',lineHeight:1.7}}>{c.body}</p>
+            <CostBadge label={c.cost} />
+            <div className="code-block" style={{marginTop:'.7rem'}}>
+              <span className="aws-cmt">// ARN patterns</span>{'\n'}
+              <span className="aws-arn">{c.arn}</span>
+            </div>
+            <Err text={c.error} />
+            <Tip text={c.tip} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  /* ── TAB: COMPUTE ── */
+  function TabCompute() {
+    const [dtStep, setDtStep] = useState(0);
+    const [dtPath, setDtPath] = useState([]);
+
+    /* Decision tree data */
+    const tree = {
+      q: 'Does your workload need persistent state between requests?',
+      yes: {q: 'Does it run longer than 15 minutes?',
+        yes: {result:'EC2', why:'Long-running, stateful workloads need a persistent VM. Choose EC2 with Auto Scaling Groups. Use Reserved Instances if predictable load.', icon:'🖥'},
+        no: {q: 'Do you need containers or custom runtime?',
+          yes: {result:'ECS / Fargate', why:'Containerised workloads without managing the cluster. Fargate removes EC2 provisioning — you pay per task CPU+memory.', icon:'🐳'},
+          no: {result:'Lambda', why:'Short stateful calls (<15min) that need runtime flexibility are edge cases — Lambda with external state (DynamoDB, S3) is usually the right call.', icon:'λ'}}},
+      no: {q: 'Does it scale to zero when idle?',
+        yes: {q: 'Duration under 15 minutes?',
+          yes: {result:'Lambda', why:'Event-driven, scales to zero, zero infrastructure management. First 1M requests/month free. Ideal for APIs, ETL triggers, event processing.', icon:'λ'},
+          no: {q: 'Kubernetes ecosystem required?',
+            yes: {result:'EKS', why:'When your team already uses Kubernetes and needs AWS integrations. Higher ops overhead than ECS, but full K8s API compatibility.', icon:'⎈'},
+            no: {result:'ECS / Fargate', why:'Containers under AWS-native orchestration. Simpler than EKS, more control than Lambda. Pay per task CPU/memory.', icon:'🐳'}}},
+        no: {result:'EC2 + Auto Scaling', why:'Traditional compute that can\'t scale to zero — long-running daemons, ML inference servers, legacy apps. Use Savings Plans for up to 66% discount.', icon:'🖥'}}
+    };
+
+    const getNode = () => {
+      let node = tree;
+      for (const ans of dtPath) { node = node[ans]; }
+      return node;
+    };
+    const node = getNode();
+    const isResult = !!node.result;
+
+    const answer = (choice) => {
+      setDtPath(prev => [...prev, choice]);
+    };
+    const reset = () => { setDtPath([]); };
+
+    const resultColors = {EC2:'#ff9900', Lambda:'#13d6c1', 'ECS / Fargate':'#4285f4', EKS:'#326ce5', 'EC2 + Auto Scaling':'#ff9900'};
+
+    const services = [
+      {name:'EC2', full:'Elastic Compute Cloud', icon:'🖥', analogy:'A virtual machine you rent by the hour, like leasing office space.',
+       when:'Persistent workloads, custom OS requirements, legacy app lift-and-shift, ML training jobs.',
+       cost:'t3.micro: ~$8/mo (on-demand) → $5/mo (1yr Reserved) → ~$2.40/mo (Spot)',
+       compare:{gcp:'Compute Engine',azure:'Azure Virtual Machines'},
+       error:'Leaving dev EC2 instances running 24/7. A t3.medium costs ~$35/mo always-on vs ~$4 running 2h/day.',
+       tip:'Use Auto Scaling Groups with mixed instance policy: On-Demand base + Spot for burst. Cuts costs 50-70%.'},
+      {name:'Lambda', full:'Serverless Functions', icon:'λ', analogy:'A light switch — power only flows when you flip it. You pay per millisecond of execution, not for waiting.',
+       when:'Event-driven data pipelines, API backends, S3 trigger processing, scheduled data jobs.',
+       cost:'Free tier: 1M requests + 400,000 GB-s/mo. After: $0.20/1M requests + $0.0000166667 per GB-s.',
+       compare:{gcp:'Cloud Functions / Cloud Run',azure:'Azure Functions'},
+       error:'Using Lambda for workloads >15min or with heavy in-memory state. It will timeout or cost more than EC2.',
+       tip:'Package dependencies in Lambda Layers to reduce cold start. Use Provisioned Concurrency for latency-sensitive APIs.'},
+      {name:'Fargate', full:'Serverless Containers on ECS/EKS', icon:'🐳', analogy:'Lambda but for Docker — you bring the container, AWS manages the server.',
+       when:'Containerised microservices, batch jobs, anything that needs custom runtime but not full EC2.',
+       cost:'$0.04048 per vCPU/hr + $0.004445 per GB/hr. A 1 vCPU / 2GB task: ~$29/mo always-on.',
+       compare:{gcp:'Cloud Run',azure:'Azure Container Apps'},
+       error:'Running Fargate tasks 24/7 when they only process events. Use Lambda + SQS trigger instead.',
+       tip:'Use Fargate Spot for batch/non-critical tasks — up to 70% cheaper, with graceful interruption handling.'},
+      {name:'ECS', full:'Elastic Container Service', icon:'📦', analogy:'A container fleet manager — you define what containers to run, ECS decides where.',
+       when:'Containerised apps without Kubernetes requirement. Simpler ops than EKS, tighter AWS integration.',
+       cost:'ECS itself is free. Pay for EC2 or Fargate underneath.',
+       compare:{gcp:'Cloud Run / GKE Autopilot',azure:'Azure Container Apps'},
+       error:'Migrating from Kubernetes to ECS expecting the same API surface. ECS has its own task definition format.',
+       tip:'Use ECS Service Connect for service mesh without Istio complexity. Combine with Application Load Balancer for zero-downtime deploys.'},
+      {name:'EKS', full:'Elastic Kubernetes Service', icon:'⎈', analogy:'Managed Kubernetes — AWS handles the control plane, you manage worker nodes.',
+       when:'Teams already using Kubernetes, multi-cloud portability requirements, complex service mesh needs.',
+       cost:'$0.10/hr per cluster (~$72/mo) + EC2/Fargate nodes.',
+       compare:{gcp:'GKE (most mature)',azure:'AKS'},
+       error:'Choosing EKS for a 3-service startup. Kubernetes operational overhead is significant — ECS Fargate is usually right for <10 services.',
+       tip:'EKS managed node groups handle OS updates automatically. Use Karpenter for intelligent node autoscaling.'},
+    ];
+
+    return (
+      <div className="fade-up">
+        <SectionTitle>Compute</SectionTitle>
+
+        {/* Decision Tree */}
+        <div className="card" style={{marginBottom:'1.2rem'}}>
+          <SubTitle>Decision Tree: Which compute service?</SubTitle>
+          <div style={{background:'#0d0b28',borderRadius:8,padding:'1.1rem',minHeight:160}}>
+            {!isResult ? (
+              <>
+                <div style={{marginBottom:'1rem'}}>
+                  <div style={{fontSize:'.75rem',color:'#3a3660',fontFamily:'DM Mono,monospace',marginBottom:'.5rem'}}>
+                    Step {dtPath.length + 1}
+                  </div>
+                  <div style={{fontWeight:600,fontSize:'.9rem',color:'#e8e6f0',lineHeight:1.55}}>{node.q}</div>
+                </div>
+                {dtPath.length > 0 && (
+                  <div style={{fontSize:'.75rem',color:'#3a3660',marginBottom:'.7rem',fontFamily:'DM Mono,monospace'}}>
+                    Path: {dtPath.map((p,i) => <span key={i}><span style={{color:'#8b86a8'}}>{p}</span>{i<dtPath.length-1?' › ':''}</span>)}
+                  </div>
+                )}
+                <div style={{display:'flex',gap:'.6rem',flexWrap:'wrap'}}>
+                  <button className="btn-primary" onClick={() => answer('yes')}>Yes</button>
+                  <button className="btn-ghost" onClick={() => answer('no')}>No</button>
+                  {dtPath.length > 0 && <button className="btn-ghost" onClick={reset}>↺ Restart</button>}
+                </div>
+              </>
+            ) : (
+              <div>
+                <div style={{display:'flex',alignItems:'center',gap:'.8rem',marginBottom:'.8rem'}}>
+                  <div style={{fontSize:'2rem'}}>{node.icon}</div>
+                  <div>
+                    <div style={{fontSize:'.75rem',color:'#3a3660',fontFamily:'DM Mono,monospace'}}>Recommendation</div>
+                    <div style={{fontSize:'1.3rem',fontWeight:800,color:resultColors[node.result] || '#13d6c1'}}>{node.result}</div>
+                  </div>
+                </div>
+                <p style={{fontSize:'.84rem',color:'#c8c5e0',lineHeight:1.6,marginBottom:'.85rem'}}>{node.why}</p>
+                <button className="btn-ghost" onClick={reset}>↺ Start over</button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Service cards */}
+        {services.map(s => <ComputeCard key={s.name} svc={s} />)}
+      </div>
+    );
+  }
+
+  function ComputeCard({svc: s}) {
+    const [open, setOpen] = useState(false);
+    return (
+      <div className="card" style={{marginBottom:'.8rem'}}>
+        <div onClick={() => setOpen(!open)} style={{cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <div style={{display:'flex',gap:'.6rem',alignItems:'center'}}>
+            <span style={{fontSize:'1.2rem',fontFamily:'DM Mono,monospace',color:'#13d6c1'}}>{s.icon}</span>
+            <div>
+              <span style={{fontWeight:700,fontSize:'.9rem'}}>{s.name}</span>
+              <span style={{color:'#3a3660',fontSize:'.78rem',marginLeft:'.5rem'}}>{s.full}</span>
+            </div>
+          </div>
+          <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontSize:'.85rem'}}>{open ? '▲' : '▼'}</span>
+        </div>
+        {open && (
+          <div style={{marginTop:'.85rem'}}>
+            <Analogy text={s.analogy} />
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'.6rem',marginBottom:'.7rem'}}>
+              <div className="svc-box"><div className="svc-label">When to use</div><p style={{fontSize:'.78rem',color:'#c8c5e0'}}>{s.when}</p></div>
+              <div className="svc-box">
+                <div className="svc-label">Cloud equivalents</div>
+                <div style={{fontSize:'.78rem',color:'#c8c5e0'}}>
+                  <div><span className="cloud-gcp">GCP:</span> {s.compare.gcp}</div>
+                  <div><span className="cloud-azure">Azure:</span> {s.compare.azure}</div>
+                </div>
+              </div>
+            </div>
+            <CostBadge label={s.cost} />
+            <Err text={s.error} />
+            <Tip text={s.tip} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  /* ══════════════════════════════════════════════
+     PHASE 3 — STORAGE & DATA + PIPELINE
+  ══════════════════════════════════════════════ */
+
+  function TabStorage() {
+    const s3Classes = [
+      {cls:'Standard',use:'Frequent access',latency:'Milliseconds',cost:'$0.023/GB',min:'-',icon:'🟢'},
+      {cls:'Intelligent-Tiering',use:'Unknown/changing',latency:'Milliseconds',cost:'$0.023→0.0125/GB',min:'-',icon:'🔵'},
+      {cls:'Standard-IA',use:'Infrequent access',latency:'Milliseconds',cost:'$0.0125/GB',min:'30 days',icon:'🟡'},
+      {cls:'One Zone-IA',use:'Non-critical, infrequent',latency:'Milliseconds',cost:'$0.01/GB',min:'30 days',icon:'🟠'},
+      {cls:'Glacier Instant',use:'Archive, quick retrieve',latency:'Milliseconds',cost:'$0.004/GB',min:'90 days',icon:'🔴'},
+      {cls:'Glacier Flexible',use:'Archive',latency:'Min–hours',cost:'$0.0036/GB',min:'90 days',icon:'🔴'},
+      {cls:'Glacier Deep Archive',use:'Compliance archive',latency:'12 hours',cost:'$0.00099/GB',min:'180 days',icon:'⚫'},
+    ];
+
+    const dbTable = [
+      {db:'RDS / Aurora',type:'Relational SQL',use:'Transactional data, normalised schemas',scale:'Vertical + read replicas',gdpr:'✓ Encryption, audit logs',cost:'~$35/mo (db.t3.micro)'},
+      {db:'DynamoDB',type:'Key-Value / Document',use:'High-throughput APIs, session data, IoT',scale:'Automatic, unlimited',gdpr:'✓ Point-in-time recovery',cost:'On-demand: $1.25/M writes'},
+      {db:'Redshift',type:'Columnar Data Warehouse',use:'Analytics on billions of rows, BI dashboards',scale:'Cluster resize / Serverless',gdpr:'✓ VPC, encryption',cost:'~$0.25/node/hr (ra3.xlplus)'},
+      {db:'ElastiCache',type:'In-memory (Redis/Memcached)',use:'Caching, real-time leaderboards, session store',scale:'Cluster mode',gdpr:'Encryption in-transit/at-rest',cost:'~$13/mo (cache.t3.micro)'},
+      {db:'OpenSearch',type:'Search & Analytics',use:'Log analytics, full-text search, SIEM',scale:'Data nodes + dedicated master',gdpr:'Fine-grained access control',cost:'~$0.10/hr per data node'},
+    ];
+
+    const [storageType, setStorageType] = useState(null);
+    const storageOptions = [
+      {id:'ebs',name:'EBS',sub:'Elastic Block Store',analogy:'A hard drive attached to one EC2 instance. Fast, persistent, but only one machine at a time.',use:'EC2 root volumes, databases on EC2',limit:'Single AZ, single instance (except Multi-Attach io1/io2)',cost:'gp3: $0.08/GB/mo'},
+      {id:'efs',name:'EFS',sub:'Elastic File System',analogy:'A shared network drive — multiple EC2 instances mount it simultaneously, like a company file server in the cloud.',use:'Shared content, ML training data, CMS storage',limit:'Linux only (NFS protocol), higher latency than EBS',cost:'Standard: $0.30/GB/mo. Infrequent: $0.025/GB/mo'},
+      {id:'fsx',name:'FSx',sub:'Fully Managed File Systems',analogy:'Managed Windows file server, Lustre HPC filesystem, or NetApp ONTAP — enterprise file protocols in the cloud.',use:'Windows workloads (FSx for Windows), HPC/ML (FSx for Lustre)',limit:'More expensive than EFS. Specific protocols only.',cost:'Lustre: $0.14/GB/mo. Windows: $0.13/GB/mo'},
+    ];
+
+    return (
+      <div className="fade-up">
+        <SectionTitle>Storage & Data</SectionTitle>
+
+        {/* S3 Storage Classes */}
+        <div className="card" style={{marginBottom:'1.1rem'}}>
+          <SubTitle>S3 Storage Classes — Cost vs Access</SubTitle>
+          <Analogy text="S3 is your infinite filing cabinet in the cloud. Standard is your desk drawer (instant access, expensive). Glacier Deep Archive is a vault in a mountain — almost free storage but takes 12 hours to retrieve." />
+          <div className="tab-scroll">
+            <table className="dt">
+              <thead>
+                <tr>
+                  <th>Class</th><th>Best For</th><th>Retrieval</th><th>Cost/GB</th><th>Min. Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                {s3Classes.map((r,i) => (
+                  <tr key={i}>
+                    <td><span style={{marginRight:'.4rem'}}>{r.icon}</span>{r.cls}</td>
+                    <td style={{color:'#8b86a8'}}>{r.use}</td>
+                    <td style={{color:'#c792ea'}}>{r.latency}</td>
+                    <td style={{color:'#13d6c1'}}>{r.cost}</td>
+                    <td style={{color:'#8b86a8'}}>{r.min}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Tip text="Use S3 Lifecycle policies to automatically move objects: Standard → Standard-IA after 30 days → Glacier after 90 days. Can cut storage costs 85%." />
+          <Err text="Forgetting Glacier minimum storage durations. Deleting a Glacier object stored for 20 days still bills the full 90-day minimum." />
+        </div>
+
+        {/* Block vs File Storage */}
+        <div className="card" style={{marginBottom:'1.1rem'}}>
+          <SubTitle>Block Storage: EBS vs EFS vs FSx</SubTitle>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:'.7rem',marginBottom:'.85rem'}}>
+            {storageOptions.map(s => (
+              <div key={s.id} onClick={() => setStorageType(storageType===s.id ? null : s.id)}
+                style={{background: storageType===s.id ? 'rgba(29,8,94,.5)' : '#0d0b28',border:`1px solid ${storageType===s.id ? '#13d6c1' : '#1e1b46'}`,borderRadius:8,padding:'.8rem',cursor:'pointer',transition:'all .2s'}}>
+                <div style={{fontFamily:'DM Mono,monospace',fontWeight:700,color:'#13d6c1',fontSize:'.9rem'}}>{s.name}</div>
+                <div style={{fontSize:'.75rem',color:'#3a3660',marginBottom:'.4rem'}}>{s.sub}</div>
+                <CostBadge label={s.cost} />
+                {storageType===s.id && (
+                  <div style={{marginTop:'.6rem'}}>
+                    <p style={{fontSize:'.78rem',color:'#c8c5e0',marginBottom:'.4rem'}}>{s.analogy}</p>
+                    <div className="svc-box" style={{marginTop:'.4rem'}}>
+                      <div className="svc-label">Use</div>
+                      <p style={{fontSize:'.75rem',color:'#8b86a8'}}>{s.use}</p>
+                    </div>
+                    <div className="svc-box" style={{marginTop:'.4rem'}}>
+                      <div className="svc-label">Limits</div>
+                      <p style={{fontSize:'.75rem',color:'#8b86a8'}}>{s.limit}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Database Decision Table */}
+        <div className="card" style={{marginBottom:'1.1rem'}}>
+          <SubTitle>Database Decision Matrix</SubTitle>
+          <Analogy text="Choosing a database is like choosing a filing system. SQL is an organised binder with indexed tabs. DynamoDB is a hash-indexed card catalogue. Redshift is a compressed warehouse shelf — fast to scan all boxes, but not for finding one item quickly." />
+          <div className="tab-scroll">
+            <table className="dt">
+              <thead>
+                <tr>
+                  <th>Service</th><th>Type</th><th>Best For</th><th>Scaling</th><th>GDPR</th><th>Cost Ref</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dbTable.map((r,i) => (
+                  <tr key={i}>
+                    <td style={{color:'#13d6c1',fontWeight:600}}>{r.db}</td>
+                    <td style={{color:'#c792ea'}}>{r.type}</td>
+                    <td style={{color:'#8b86a8'}}>{r.use}</td>
+                    <td>{r.scale}</td>
+                    <td style={{color:'#6ee7b7'}}>{r.gdpr}</td>
+                    <td style={{color:'#ff9900'}}>{r.cost}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Err text="Using RDS for analytics queries on hundreds of millions of rows. RDS is OLTP — it will crawl. Use Redshift or Athena on S3 for OLAP workloads." />
+        </div>
+      </div>
+    );
+  }
+
+  function TabPipeline() {
+    const [flowMode, setFlowMode] = useState('realtime');
+
+    const services = [
+      {name:'Glue',sub:'Managed ETL',icon:'🔄',analogy:'A robot that reads data from one format, transforms it, and writes it somewhere else — without provisioning servers.',
+       use:'ETL from S3/RDS to Redshift, schema discovery with Data Catalog, PySpark transformations.',
+       cost:'$0.44/DPU-hour (development endpoint) · $0.44/DPU-hour (ETL jobs) · Glue Catalog: $1/100K objects/mo',
+       error:'Running Glue jobs on schedule every hour when data arrives sporadically. Use Glue triggers on S3 events instead.',
+       tip:'Glue Data Catalog is free for the first 1M objects. Use it as the central metadata store for Athena, Redshift Spectrum, and EMR.'},
+      {name:'Kinesis Data Streams',sub:'Real-time data ingestion',icon:'🌊',analogy:'A real-time conveyor belt for streaming data. Producers put events on one end, consumers read them from the other — all in <1 second.',
+       use:'Clickstream analytics, IoT sensor data, real-time ad impression tracking, fraud detection pipelines.',
+       cost:'$0.015/shard/hr + $0.014/1M PUT records. 1 shard handles 1MB/s in, 2MB/s out.',
+       error:'Under-sharding: one shard can only handle 1,000 PutRecord requests/sec. High-volume streams need shard estimation before launch.',
+       tip:'Use Enhanced Fan-Out for low-latency consumers (2MB/s per consumer per shard, ~70ms). Standard iterators share 2MB/s across all consumers.'},
+      {name:'Kinesis Firehose',sub:'Managed delivery to S3/Redshift',icon:'🚰',analogy:'An automatic pipe that collects streaming data and delivers it in batches to your destination — no shard management, no consumer code.',
+       use:'Delivering logs to S3, streaming events to Redshift, feeding OpenSearch from clickstreams.',
+       cost:'$0.029/GB for first 500TB/mo. No shard management.',
+       error:'Using Kinesis Firehose when you need sub-second processing. Firehose buffers data (60s min). Use Kinesis Data Streams + Lambda for real-time.',
+       tip:'Enable Firehose data transformation with Lambda for in-flight enrichment before S3 delivery.'},
+      {name:'SQS',sub:'Message Queue',icon:'📬',analogy:'A post office inbox for applications. Producer drops a message, consumer picks it up when ready. Messages wait in the queue until processed.',
+       use:'Decoupling microservices, task queues for image processing, async order processing.',
+       cost:'First 1M requests/mo: free. Standard: $0.40/1M requests. FIFO: $0.50/1M requests.',
+       error:'Confusing SQS with Kinesis. SQS is for task queues (process-and-delete). Kinesis is for event streams (replayable, ordered per shard).',
+       tip:'Set a Dead Letter Queue (DLQ) to capture failed messages. Use visibility timeout correctly — set it longer than your processing time.'},
+      {name:'SNS',sub:'Pub/Sub Notifications',icon:'📢',analogy:'A megaphone — one message broadcast to all subscribers simultaneously. Email, SMS, Lambda, SQS, HTTP — all receive the same message at once.',
+       use:'Alert notifications, fan-out to multiple SQS queues, email/SMS campaigns from application events.',
+       cost:'$0.50/1M requests. Deliveries: Email $2/100K, SMS $0.00645/message (varies by country).',
+       error:'Using SNS for ordered or replayable event streaming. SNS has no replay — if a subscriber is down, the message is lost.',
+       tip:'Fan-out pattern: SNS → multiple SQS queues. Each queue serves a different consumer. Durable, ordered delivery per queue.'},
+      {name:'Step Functions',sub:'Workflow Orchestration',icon:'📋',analogy:'A flowchart made executable. You draw the steps, conditions, and error handlers — Step Functions runs them in order.',
+       use:'Multi-step ETL pipelines, ML training workflows, order processing with approvals, parallel data enrichment.',
+       cost:'$0.025 per 1,000 state transitions (Standard). Express: $0.00001/state transition + duration.',
+       error:'Using Express Workflows for long-running processes (>5min). Express max duration is 5 minutes. Use Standard for multi-day workflows.',
+       tip:'Combine with Lambda, Glue, and ECS tasks for end-to-end pipeline orchestration. Visual debugging in the console saves hours.'},
+      {name:'Athena',sub:'SQL on S3',icon:'🔍',analogy:'A SQL query engine that reads directly from your S3 files — no database, no loading. Like running Excel formulas directly on CSV files in your cloud drive.',
+       use:'Ad-hoc analytics on data lake, querying CloudTrail logs, analysing marketing campaign CSVs.',
+       cost:'$5 per TB scanned. Partitioning and Parquet format can reduce costs 90%+.',
+       error:'Querying unpartitioned, uncompressed CSV files at scale. 1TB CSV query = $5. Same data as Parquet partitioned by date = ~$0.10.',
+       tip:'Always partition by date and convert to Parquet or ORC. Use Athena workgroups to enforce cost controls per team.'},
+    ];
+
+    return (
+      <div className="fade-up">
+        <SectionTitle>Data Pipeline</SectionTitle>
+
+        {/* Flow diagram */}
+        <div className="card" style={{marginBottom:'1.1rem'}}>
+          <SubTitle>Data Flow: Real-time vs Batch</SubTitle>
+          <div style={{display:'flex',gap:'.5rem',marginBottom:'.85rem'}}>
+            {['realtime','batch'].map(m => (
+              <button key={m} onClick={() => setFlowMode(m)}
+                style={{background: flowMode===m ? '#1d085e' : 'transparent',border:`1px solid ${flowMode===m ? 'rgba(19,214,193,.4)' : '#1e1b46'}`,borderRadius:6,padding:'.32rem .75rem',color: flowMode===m ? '#13d6c1' : '#8b86a8',cursor:'pointer',fontSize:'.77rem',fontFamily:'Sora,sans-serif',transition:'all .17s'}}>
+                {m === 'realtime' ? '⚡ Real-time' : '📦 Batch'}
+              </button>
+            ))}
+          </div>
+
+          {flowMode === 'realtime' ? (
+            <svg viewBox="0 0 560 120" style={{width:'100%',display:'block'}}>
+              <rect width="560" height="120" fill="#0d0b28" rx="8"/>
+              {/* Nodes */}
+              {[
+                {x:20,y:40,w:90,h:36,label:'Data Source',sub:'App / IoT',color:'#8b86a8'},
+                {x:140,y:40,w:90,h:36,label:'Kinesis',sub:'Data Streams',color:'#13d6c1'},
+                {x:260,y:10,w:90,h:36,label:'Lambda',sub:'Transform',color:'#c792ea'},
+                {x:260,y:70,w:90,h:36,label:'Firehose',sub:'Deliver',color:'#ff9900'},
+                {x:390,y:10,w:90,h:36,label:'DynamoDB',sub:'Real-time',color:'#13d6c1'},
+                {x:390,y:70,w:90,h:36,label:'S3 / Redshift',sub:'Warehouse',color:'#4ec9b0'},
+              ].map((n,i) => (
+                <g key={i}>
+                  <rect x={n.x} y={n.y} width={n.w} height={n.h} fill="rgba(29,8,94,.5)" stroke={n.color} strokeWidth="1" rx="5"/>
+                  <text x={n.x+n.w/2} y={n.y+14} fill={n.color} fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">{n.label}</text>
+                  <text x={n.x+n.w/2} y={n.y+26} fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">{n.sub}</text>
+                </g>
+              ))}
+              {/* Arrows */}
+              <path d="M110 58 H140" stroke="#13d6c1" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a2)" className="flow-arrow"/>
+              <path d="M230 52 L260 28" stroke="#c792ea" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a3)" className="flow-arrow"/>
+              <path d="M230 64 L260 82" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a4)" className="flow-arrow"/>
+              <path d="M350 28 H390" stroke="#13d6c1" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a2)" className="flow-arrow"/>
+              <path d="M350 88 H390" stroke="#4ec9b0" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a2)" className="flow-arrow"/>
+              <defs>
+                <marker id="a2" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#13d6c1"/></marker>
+                <marker id="a3" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#c792ea"/></marker>
+                <marker id="a4" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#ff9900"/></marker>
+              </defs>
+              <text x="280" y="113" fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">Real-time pipeline · &lt;1s end-to-end latency</text>
+            </svg>
+          ) : (
+            <svg viewBox="0 0 560 120" style={{width:'100%',display:'block'}}>
+              <rect width="560" height="120" fill="#0d0b28" rx="8"/>
+              {[
+                {x:20,y:42,w:80,h:36,label:'Data Sources',sub:'S3 / RDS / API',color:'#8b86a8'},
+                {x:130,y:42,w:80,h:36,label:'AWS Glue',sub:'ETL Job',color:'#ff9900'},
+                {x:240,y:42,w:80,h:36,label:'S3 Data Lake',sub:'Parquet',color:'#13d6c1'},
+                {x:350,y:20,w:80,h:36,label:'Athena',sub:'SQL queries',color:'#c792ea'},
+                {x:350,y:64,w:80,h:36,label:'Redshift',sub:'Warehouse',color:'#4ec9b0'},
+                {x:460,y:42,w:80,h:36,label:'QuickSight',sub:'Dashboard',color:'#6ee7b7'},
+              ].map((n,i) => (
+                <g key={i}>
+                  <rect x={n.x} y={n.y} width={n.w} height={n.h} fill="rgba(29,8,94,.5)" stroke={n.color} strokeWidth="1" rx="5"/>
+                  <text x={n.x+n.w/2} y={n.y+14} fill={n.color} fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">{n.label}</text>
+                  <text x={n.x+n.w/2} y={n.y+26} fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">{n.sub}</text>
+                </g>
+              ))}
+              <path d="M100 60 H130" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ab)" className="flow-arrow"/>
+              <path d="M210 60 H240" stroke="#13d6c1" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ab)" className="flow-arrow"/>
+              <path d="M320 55 L350 38" stroke="#c792ea" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ac)" className="flow-arrow"/>
+              <path d="M320 65 L350 82" stroke="#4ec9b0" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ad)" className="flow-arrow"/>
+              <path d="M430 38 L460 55" stroke="#6ee7b7" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ae)" className="flow-arrow"/>
+              <path d="M430 82 L460 65" stroke="#6ee7b7" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ae)" className="flow-arrow"/>
+              <defs>
+                <marker id="ab" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#13d6c1"/></marker>
+                <marker id="ac" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#c792ea"/></marker>
+                <marker id="ad" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#4ec9b0"/></marker>
+                <marker id="ae" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#6ee7b7"/></marker>
+              </defs>
+              <text x="280" y="113" fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">Batch pipeline · AWS Glue → S3 Data Lake → Athena / Redshift → QuickSight</text>
+            </svg>
+          )}
+        </div>
+
+        {/* Pipeline service cards */}
+        {services.map(s => (
+          <PipelineCard key={s.name} svc={s} />
+        ))}
+      </div>
+    );
+  }
+
+  function PipelineCard({svc: s}) {
+    const [open, setOpen] = useState(false);
+    return (
+      <div className="card" style={{marginBottom:'.75rem'}}>
+        <div onClick={() => setOpen(!open)} style={{cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <div style={{display:'flex',gap:'.6rem',alignItems:'center'}}>
+            <span style={{fontSize:'1.1rem'}}>{s.icon}</span>
+            <div>
+              <span style={{fontWeight:700,fontSize:'.88rem'}}>{s.name}</span>
+              <span style={{color:'#3a3660',fontSize:'.76rem',marginLeft:'.5rem'}}>{s.sub}</span>
+            </div>
+          </div>
+          <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontSize:'.85rem'}}>{open ? '▲' : '▼'}</span>
+        </div>
+        {open && (
+          <div style={{marginTop:'.85rem'}}>
+            <Analogy text={s.analogy} />
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'.6rem',marginBottom:'.6rem'}}>
+              <div className="svc-box"><div className="svc-label">Use cases</div><p style={{fontSize:'.78rem',color:'#c8c5e0'}}>{s.use}</p></div>
+              <div className="svc-box"><div className="svc-label">Cost reference</div><p style={{fontSize:'.78rem',color:'#ff9900',fontFamily:'DM Mono,monospace'}}>{s.cost}</p></div>
+            </div>
+            <Err text={s.error} />
+            <Tip text={s.tip} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  /* ══════════════════════════════════════════════
+     PHASE 4 — ARCHITECTURES + COSTS + CASES + CHEAT SHEET
+  ══════════════════════════════════════════════ */
+
+  function TabArchitectures() {
+    const [activeArch, setActiveArch] = useState('datalake');
+    const archs = [
+      {id:'datalake', label:'Data Lake'},
+      {id:'microservices', label:'Serverless API'},
+      {id:'ml', label:'ML Pipeline'},
+    ];
+    return (
+      <div className="fade-up">
+        <SectionTitle>Reference Architectures</SectionTitle>
+        <div style={{display:'flex',gap:'.5rem',marginBottom:'1rem',flexWrap:'wrap'}}>
+          {archs.map(a => (
+            <button key={a.id} onClick={() => setActiveArch(a.id)}
+              style={{background: activeArch===a.id ? '#1d085e':'transparent',border:`1px solid ${activeArch===a.id ? 'rgba(19,214,193,.4)':'#1e1b46'}`,borderRadius:6,padding:'.34rem .75rem',color: activeArch===a.id ? '#13d6c1':'#8b86a8',cursor:'pointer',fontSize:'.78rem',fontFamily:'Sora,sans-serif',transition:'all .17s'}}>
+              {a.label}
+            </button>
+          ))}
+        </div>
+        {activeArch==='datalake' && <ArchDataLake />}
+        {activeArch==='microservices' && <ArchServerless />}
+        {activeArch==='ml' && <ArchML />}
+      </div>
+    );
+  }
+
+  function ArchDataLake() {
+    return (
+      <div className="card">
+        <SubTitle>S3 Data Lake + Glue + Athena + QuickSight</SubTitle>
+        <Analogy text="Your S3 bucket is the lake — all raw data pours in. Glue is the water treatment plant that cleans and structures it. Athena is the tap — you turn it on (run SQL) and get clean water instantly, without moving the lake." />
+        <svg viewBox="0 0 540 200" style={{width:'100%',display:'block',margin:'.85rem 0'}}>
+          <rect width="540" height="200" fill="#0d0b28" rx="8"/>
+          {/* Row 1: Sources */}
+          {[{x:20,y:20,label:'CRM Data',sub:'Salesforce/CSV'},{x:115,y:20,label:'Ad Platform',sub:'Google/Meta'},{x:210,y:20,label:'Web Events',sub:'Clickstream'},{x:305,y:20,label:'Databases',sub:'RDS Export'}].map((n,i) => (
+            <g key={i}>
+              <rect x={n.x} y={n.y} width={85} height={30} fill="rgba(29,8,94,.3)" stroke="#3a3660" strokeWidth="1" rx="4"/>
+              <text x={n.x+42} y={n.y+13} fill="#8b86a8" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">{n.label}</text>
+              <text x={n.x+42} y={n.y+24} fill="#3a3660" fontSize="7" textAnchor="middle" fontFamily="DM Mono,monospace">{n.sub}</text>
+            </g>
+          ))}
+          {/* Arrow down to S3 */}
+          {[62,157,252,347].map((x,i) => <path key={i} d={`M${x} 50 V70`} stroke="#3a3660" strokeWidth="1" strokeDasharray="3,2"/>)}
+          {/* S3 Raw Zone */}
+          <rect x="20" y="70" width="370" height="34" fill="rgba(19,214,193,.08)" stroke="#13d6c1" strokeWidth="1" rx="5"/>
+          <text x="205" y="84" fill="#13d6c1" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">S3 — Raw Zone (Bronze)</text>
+          <text x="205" y="96" fill="#3a3660" fontSize="7.5" textAnchor="middle" fontFamily="DM Mono,monospace">s3://data-lake/raw/ · Parquet + CSV · Versioning enabled · Lifecycle → Glacier 90d</text>
+          {/* Arrow to Glue */}
+          <path d="M205 104 V124" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#af)" className="flow-arrow"/>
+          {/* Glue */}
+          <rect x="140" y="124" width="130" height="30" fill="rgba(255,153,0,.1)" stroke="#ff9900" strokeWidth="1" rx="5"/>
+          <text x="205" y="137" fill="#ff9900" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">AWS Glue ETL</text>
+          <text x="205" y="148" fill="#3a3660" fontSize="7.5" textAnchor="middle" fontFamily="DM Mono,monospace">Crawlers → Catalog · PySpark transform</text>
+          {/* Arrow to S3 Silver */}
+          <path d="M205 154 V173" stroke="#c792ea" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ag)" className="flow-arrow"/>
+          {/* S3 Curated */}
+          <rect x="20" y="173" width="175" height="22" fill="rgba(199,146,234,.08)" stroke="#c792ea" strokeWidth="1" rx="4"/>
+          <text x="107" y="187" fill="#c792ea" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">S3 Curated (Silver/Gold)</text>
+          {/* Athena */}
+          <rect x="215" y="173" width="90" height="22" fill="rgba(19,214,193,.08)" stroke="#13d6c1" strokeWidth="1" rx="4"/>
+          <text x="260" y="187" fill="#13d6c1" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">Athena SQL</text>
+          {/* QuickSight */}
+          <rect x="315" y="173" width="90" height="22" fill="rgba(16,185,129,.08)" stroke="#10b981" strokeWidth="1" rx="4"/>
+          <text x="360" y="187" fill="#10b981" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">QuickSight</text>
+          <path d="M107 173 V162 H205" stroke="#c792ea" strokeWidth="1" strokeDasharray="3,2" opacity=".5"/>
+          <path d="M260 173 V162 H230" stroke="#13d6c1" strokeWidth="1" strokeDasharray="3,2" opacity=".5"/>
+          <path d="M350 184 L315 184" stroke="#10b981" strokeWidth="1" strokeDasharray="3,2" opacity=".5"/>
+          <defs>
+            <marker id="af" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#ff9900"/></marker>
+            <marker id="ag" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#c792ea"/></marker>
+          </defs>
+        </svg>
+        <Tip text="Use S3 lifecycle to move raw data to Glacier after 90 days. Keep curated Parquet in Standard-IA. Athena on partitioned Parquet costs ~90% less than on raw CSV." />
+        <Err text="Skipping the Glue Data Catalog. Without it, Athena can't discover table schemas — you'll write manual DDL for every table." />
+      </div>
+    );
+  }
+
+  function ArchServerless() {
+    return (
+      <div className="card">
+        <SubTitle>Serverless API: API Gateway + Lambda + DynamoDB</SubTitle>
+        <Analogy text="API Gateway is the front desk receptionist. Lambda is the staff member who processes your request. DynamoDB is the filing cabinet they retrieve data from. The whole office scales automatically — hire more staff only when needed." />
+        <svg viewBox="0 0 520 130" style={{width:'100%',display:'block',margin:'.85rem 0'}}>
+          <rect width="520" height="130" fill="#0d0b28" rx="8"/>
+          {[
+            {x:20,y:50,w:90,h:36,l:'Client',s:'Browser / App',c:'#8b86a8'},
+            {x:140,y:50,w:90,h:36,l:'API Gateway',s:'REST / HTTP API',c:'#ff9900'},
+            {x:260,y:50,w:90,h:36,l:'Lambda',s:'Business Logic',c:'#c792ea'},
+            {x:380,y:20,w:90,h:36,l:'DynamoDB',s:'Primary DB',c:'#13d6c1'},
+            {x:380,y:80,w:90,h:36,l:'S3',s:'Files / Assets',c:'#4ec9b0'},
+          ].map((n,i) => (
+            <g key={i}>
+              <rect x={n.x} y={n.y} width={n.w} height={n.h} fill="rgba(29,8,94,.5)" stroke={n.c} strokeWidth="1" rx="5"/>
+              <text x={n.x+n.w/2} y={n.y+14} fill={n.c} fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">{n.l}</text>
+              <text x={n.x+n.w/2} y={n.y+25} fill="#3a3660" fontSize="7.5" textAnchor="middle" fontFamily="DM Mono,monospace">{n.s}</text>
+            </g>
+          ))}
+          <path d="M110 68 H140" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ah)" className="flow-arrow"/>
+          <path d="M230 68 H260" stroke="#c792ea" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ai)" className="flow-arrow"/>
+          <path d="M350 60 L380 38" stroke="#13d6c1" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ah)" className="flow-arrow"/>
+          <path d="M350 76 L380 92" stroke="#4ec9b0" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ah)" className="flow-arrow"/>
+          <defs>
+            <marker id="ah" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#13d6c1"/></marker>
+            <marker id="ai" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#c792ea"/></marker>
+          </defs>
+          <text x="260" y="122" fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">Zero infrastructure management · Scales from 0 to 10,000 concurrent requests</text>
+        </svg>
+        <Tip text="Use Lambda Powertools for structured logging, tracing, and metrics. Reduces boilerplate and makes CloudWatch dashboards useful." />
+        <Err text="No WAF in front of API Gateway in production. Without WAF, your Lambda is exposed to SQL injection, bot traffic, and rate limit abuse." />
+      </div>
+    );
+  }
+
+  function ArchML() {
+    return (
+      <div className="card">
+        <SubTitle>ML Pipeline with SageMaker</SubTitle>
+        <Analogy text="SageMaker is an ML factory floor. S3 supplies the raw materials (data). SageMaker Training is the production line. The Model Registry is quality control. Endpoints are the shipping dock — they serve predictions to your applications." />
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))',gap:'.6rem',margin:'.85rem 0'}}>
+          {[
+            {step:'1',label:'Data Prep',svc:'S3 + Glue',icon:'📂',c:'#8b86a8'},
+            {step:'2',label:'Training',svc:'SageMaker Training',icon:'🧠',c:'#ff9900'},
+            {step:'3',label:'Evaluation',svc:'SageMaker Experiments',icon:'📊',c:'#c792ea'},
+            {step:'4',label:'Registry',svc:'Model Registry',icon:'📋',c:'#13d6c1'},
+            {step:'5',label:'Deploy',svc:'SageMaker Endpoint',icon:'🚀',c:'#6ee7b7'},
+          ].map((s,i) => (
+            <div key={i} style={{background:'#0d0b28',border:`1px solid ${s.c}30`,borderRadius:8,padding:'.7rem',textAlign:'center'}}>
+              <div style={{fontSize:'1.1rem',marginBottom:'.3rem'}}>{s.icon}</div>
+              <div className="step-pill" style={{margin:'0 auto .4rem'}}>{s.step}</div>
+              <div style={{fontWeight:700,fontSize:'.8rem',color:s.c,marginBottom:'.2rem'}}>{s.label}</div>
+              <div style={{fontSize:'.72rem',color:'#3a3660',fontFamily:'DM Mono,monospace'}}>{s.svc}</div>
             </div>
           ))}
         </div>
-        <Analogy text="AWS is your cloud landlord. They maintain the building, you're responsible for what you put inside your apartment: who has a key, what's stored there, whether you lock the door." />
+        <CostBadge label="SageMaker ml.m5.xlarge training: ~$0.23/hr · Endpoint ml.m5.large: ~$0.115/hr" />
+        <Tip text="Use SageMaker Pipelines to version your entire ML workflow as code. Re-runs become one CLI command." />
+        <Err text="Training on SageMaker Notebook instances instead of dedicated Training Jobs. Notebooks are expensive and can't be stopped automatically when training completes." />
       </div>
+    );
+  }
 
-      {/* Concept cards */}
-      {concepts.map(c => (
-        <ConceptCard key={c.id} concept={c} />
-      ))}
+  function TabCases() {
+    const cases = [
+      {title:'E-commerce Analytics Pipeline', sector:'Retail / E-commerce', icon:'🛒',
+       problem:'Marketing team needs daily campaign ROI dashboards from 5M daily transaction events across 12 ad platforms.',
+       arch:['Kinesis Firehose collects ad platform events → S3 raw zone','Glue job (daily 2am) normalises schemas → S3 curated Parquet','Athena queries curated zone — no ETL to Redshift for <100GB/day','QuickSight dashboard pulls from Athena via SPICE for sub-second BI'],
+       cost:'~$180/mo: Firehose $40 + Glue $30 + S3 $15 + Athena $50 + QuickSight $45',
+       gdpr:'Data residency: eu-west-1 only. S3 bucket policy blocks cross-region replication. Glue job masks PII (email → SHA-256 hash) before curated zone.',
+       win:'Replaced manual Excel consolidation (3h/day analyst time) with automated pipeline.'},
+      {title:'Serverless Anomaly Detection for Ad Spend', sector:'Marketing Operations', icon:'🚨',
+       problem:'Detect ad campaign budget anomalies in real time — alert team within 60 seconds of spend deviation >25%.',
+       arch:['EventBridge Scheduler triggers Lambda every 5 minutes','Lambda calls Marketing API (Google/Meta), compares spend vs yesterday','If deviation >25%: SNS topic → Email + Slack webhook','CloudWatch Logs stores all checks for audit trail'],
+       cost:'~$8/mo: Lambda $1 + EventBridge $0.50 + SNS $1.50 + CloudWatch $5',
+       gdpr:'No personal data processed. Aggregate spend data only. No GDPR applicability.',
+       win:'Caught a £12,000 runaway Google Ads campaign 8 minutes after budget error. Saved from full-day overbilling.'},
+      {title:'GDPR-Compliant Customer Data Platform', sector:'MarTech / Privacy', icon:'🔒',
+       problem:'Consolidate customer data from 8 sources while ensuring GDPR right-to-erasure can be fulfilled in <72 hours.',
+       arch:['All data enters via API Gateway → Lambda → DynamoDB (single source of truth)','Customer ID as partition key — erasure = DeleteItem + S3 Lifecycle marker','Glue catalog maintains lineage: which S3 objects reference which customer IDs','Step Functions orchestrates erasure workflow: DynamoDB → S3 → Redshift → audit log'],
+       cost:'~$350/mo for 500K customers: DynamoDB $80 + S3 $25 + Glue $45 + Step Functions $10 + Redshift $190',
+       gdpr:'Full lineage tracking. Erasure SLA: 4h automated, 68h buffer before GDPR 72h deadline. Audit log in S3 with 7-year retention (legal basis: legitimate interest for compliance records).',
+       win:'First GDPR audit passed with zero findings. DPC compliance framework satisfied.'},
+    ];
 
-      {/* Region map SVG */}
-      <div className="card" style={{marginTop:'1rem'}}>
-        <SubTitle>eu-west-1 (Dublin) — Your GDPR Anchor</SubTitle>
-        <svg viewBox="0 0 500 180" style={{width:'100%',maxWidth:500,display:'block',margin:'0 auto'}}>
-          <rect width="500" height="180" fill="#0d0b28" rx="10"/>
-          {/* Region box */}
-          <rect x="40" y="20" width="420" height="140" fill="none" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="6,3" rx="8"/>
-          <text x="230" y="14" fill="#ff9900" fontSize="11" textAnchor="middle" fontFamily="DM Mono,monospace">eu-west-1 Region (Dublin, Ireland)</text>
-          {/* AZ boxes */}
-          {[{x:60,az:'eu-west-1a'},{x:200,az:'eu-west-1b'},{x:340,az:'eu-west-1c'}].map((az,i) => (
-            <g key={i}>
-              <rect x={az.x} y="40" width="120" height="100" fill="rgba(29,8,94,.4)" stroke="rgba(19,214,193,.4)" strokeWidth="1" rx="6"/>
-              <text x={az.x+60} y="58" fill="#13d6c1" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace">{az.az}</text>
-              {['EC2','RDS','Lambda'].map((svc,j) => (
-                <rect key={j} x={az.x+15} y={68+j*22} width="90" height="16" fill="rgba(19,214,193,.08)" stroke="rgba(19,214,193,.2)" rx="3"/>
-              ))}
-              {['EC2','RDS','Lambda'].map((svc,j) => (
-                <text key={j} x={az.x+60} y={79+j*22} fill="#8b86a8" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace">{svc}</text>
-              ))}
-            </g>
-          ))}
-          {/* Arrows between AZs */}
-          <path d="M180 90 H200" stroke="#13d6c1" strokeWidth="1" markerEnd="url(#arr)" opacity=".5" strokeDasharray="3,2" className="flow-arrow"/>
-          <path d="M320 90 H340" stroke="#13d6c1" strokeWidth="1" markerEnd="url(#arr)" opacity=".5" strokeDasharray="3,2" className="flow-arrow"/>
-          <defs>
-            <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L6,3 z" fill="#13d6c1"/>
-            </marker>
-          </defs>
-          <text x="248" y="163" fill="#3a3660" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace">Private fiber &lt;2ms latency between AZs</text>
-        </svg>
+    return (
+      <div className="fade-up">
+        <SectionTitle>Real Cases</SectionTitle>
+        <p style={{color:'#8b86a8',fontSize:'.84rem',marginBottom:'1.1rem'}}>Architecture patterns grounded in real-world data and marketing scenarios. Costs are estimates for eu-west-1 (Dublin).</p>
+        {cases.map((c,i) => (
+          <CaseCard key={i} caseData={c} />
+        ))}
       </div>
-    </div>
-  );
-}
+    );
+  }
 
-function ConceptCard({concept: c}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="card" style={{marginBottom:'.8rem'}}>
-      <div onClick={() => setOpen(!open)} style={{cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-        <div style={{display:'flex',gap:'.6rem',alignItems:'center'}}>
-          <span style={{fontSize:'1.2rem'}}>{c.icon}</span>
-          <span style={{fontWeight:700,fontSize:'.9rem'}}>{c.title}</span>
-        </div>
-        <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontSize:'.85rem'}}>{open ? '▲' : '▼'}</span>
-      </div>
-      {open && (
-        <div style={{marginTop:'.85rem'}}>
-          <Analogy text={c.analogy} />
-          <p style={{fontSize:'.83rem',color:'#c8c5e0',marginBottom:'.7rem',lineHeight:1.7}}>{c.body}</p>
-          <CostBadge label={c.cost} />
-          <div className="code-block" style={{marginTop:'.7rem'}}>
-            <span className="aws-cmt">// ARN patterns</span>{'\n'}
-            <span className="aws-arn">{c.arn}</span>
-          </div>
-          <Err text={c.error} />
-          <Tip text={c.tip} />
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ── TAB: COMPUTE ── */
-function TabCompute() {
-  const [dtStep, setDtStep] = useState(0);
-  const [dtPath, setDtPath] = useState([]);
-
-  /* Decision tree data */
-  const tree = {
-    q: 'Does your workload need persistent state between requests?',
-    yes: {q: 'Does it run longer than 15 minutes?',
-      yes: {result:'EC2', why:'Long-running, stateful workloads need a persistent VM. Choose EC2 with Auto Scaling Groups. Use Reserved Instances if predictable load.', icon:'🖥'},
-      no: {q: 'Do you need containers or custom runtime?',
-        yes: {result:'ECS / Fargate', why:'Containerized workloads without managing the cluster. Fargate removes EC2 provisioning — you pay per task CPU+memory.', icon:'🐳'},
-        no: {result:'Lambda', why:'Short stateful calls (<15min) that need runtime flexibility are edge cases — Lambda with external state (DynamoDB, S3) is usually the right call.', icon:'λ'}}},
-    no: {q: 'Does it scale to zero when idle?',
-      yes: {q: 'Duration under 15 minutes?',
-        yes: {result:'Lambda', why:'Event-driven, scales to zero, zero infrastructure management. First 1M requests/month free. Ideal for APIs, ETL triggers, event processing.', icon:'λ'},
-        no: {q: 'Kubernetes ecosystem required?',
-          yes: {result:'EKS', why:'When your team already uses Kubernetes and needs AWS integrations. Higher ops overhead than ECS, but full K8s API compatibility.', icon:'⎈'},
-          no: {result:'ECS / Fargate', why:'Containers under AWS-native orchestration. Simpler than EKS, more control than Lambda. Pay per task CPU/memory.', icon:'🐳'}}},
-      no: {result:'EC2 + Auto Scaling', why:'Traditional compute that can\'t scale to zero — long-running daemons, ML inference servers, legacy apps. Use Savings Plans for up to 66% discount.', icon:'🖥'}}
-  };
-
-  const getNode = () => {
-    let node = tree;
-    for (const ans of dtPath) { node = node[ans]; }
-    return node;
-  };
-  const node = getNode();
-  const isResult = !!node.result;
-
-  const answer = (choice) => {
-    setDtPath(prev => [...prev, choice]);
-  };
-  const reset = () => { setDtPath([]); };
-
-  const resultColors = {EC2:'#ff9900', Lambda:'#13d6c1', 'ECS / Fargate':'#4285f4', EKS:'#326ce5', 'EC2 + Auto Scaling':'#ff9900'};
-
-  const services = [
-    {name:'EC2', full:'Elastic Compute Cloud', icon:'🖥', analogy:'A virtual machine you rent by the hour, like leasing office space.',
-     when:'Persistent workloads, custom OS requirements, legacy app lift-and-shift, ML training jobs.',
-     cost:'t3.micro: ~$8/mo (on-demand) → $5/mo (1yr Reserved) → ~$2.40/mo (Spot)',
-     compare:{gcp:'Compute Engine',azure:'Azure Virtual Machines'},
-     error:'Leaving dev EC2 instances running 24/7. A t3.medium costs ~$35/mo always-on vs ~$4 running 2h/day.',
-     tip:'Use Auto Scaling Groups with mixed instance policy: On-Demand base + Spot for burst. Cuts costs 50-70%.'},
-    {name:'Lambda', full:'Serverless Functions', icon:'λ', analogy:'A light switch — power only flows when you flip it. You pay per millisecond of execution, not for waiting.',
-     when:'Event-driven data pipelines, API backends, S3 trigger processing, scheduled data jobs.',
-     cost:'Free tier: 1M requests + 400,000 GB-s/mo. After: $0.20/1M requests + $0.0000166667 per GB-s.',
-     compare:{gcp:'Cloud Functions / Cloud Run',azure:'Azure Functions'},
-     error:'Using Lambda for workloads >15min or with heavy in-memory state. It will timeout or cost more than EC2.',
-     tip:'Package dependencies in Lambda Layers to reduce cold start. Use Provisioned Concurrency for latency-sensitive APIs.'},
-    {name:'Fargate', full:'Serverless Containers on ECS/EKS', icon:'🐳', analogy:'Lambda but for Docker — you bring the container, AWS manages the server.',
-     when:'Containerized microservices, batch jobs, anything that needs custom runtime but not full EC2.',
-     cost:'$0.04048 per vCPU/hr + $0.004445 per GB/hr. A 1 vCPU / 2GB task: ~$29/mo always-on.',
-     compare:{gcp:'Cloud Run',azure:'Azure Container Apps'},
-     error:'Running Fargate tasks 24/7 when they only process events. Use Lambda + SQS trigger instead.',
-     tip:'Use Fargate Spot for batch/non-critical tasks — up to 70% cheaper, with graceful interruption handling.'},
-    {name:'ECS', full:'Elastic Container Service', icon:'📦', analogy:'A container fleet manager — you define what containers to run, ECS decides where.',
-     when:'Containerized apps without Kubernetes requirement. Simpler ops than EKS, tighter AWS integration.',
-     cost:'ECS itself is free. Pay for EC2 or Fargate underneath.',
-     compare:{gcp:'Cloud Run / GKE Autopilot',azure:'Azure Container Apps'},
-     error:'Migrating from Kubernetes to ECS expecting the same API surface. ECS has its own task definition format.',
-     tip:'Use ECS Service Connect for service mesh without Istio complexity. Combine with Application Load Balancer for zero-downtime deploys.'},
-    {name:'EKS', full:'Elastic Kubernetes Service', icon:'⎈', analogy:'Managed Kubernetes — AWS handles the control plane, you manage worker nodes.',
-     when:'Teams already using Kubernetes, multi-cloud portability requirements, complex service mesh needs.',
-     cost:'$0.10/hr per cluster (~$72/mo) + EC2/Fargate nodes.',
-     compare:{gcp:'GKE (most mature)',azure:'AKS'},
-     error:'Choosing EKS for a 3-service startup. Kubernetes operational overhead is significant — ECS Fargate is usually right for <10 services.',
-     tip:'EKS managed node groups handle OS updates automatically. Use Karpenter for intelligent node autoscaling.'},
-  ];
-
-  return (
-    <div className="fade-up">
-      <SectionTitle>Compute</SectionTitle>
-
-      {/* Decision Tree */}
-      <div className="card" style={{marginBottom:'1.2rem'}}>
-        <SubTitle>Decision Tree: Which compute service?</SubTitle>
-        <div style={{background:'#0d0b28',borderRadius:8,padding:'1.1rem',minHeight:160}}>
-          {!isResult ? (
-            <>
-              <div style={{marginBottom:'1rem'}}>
-                <div style={{fontSize:'.75rem',color:'#3a3660',fontFamily:'DM Mono,monospace',marginBottom:'.5rem'}}>
-                  Step {dtPath.length + 1}
-                </div>
-                <div style={{fontWeight:600,fontSize:'.9rem',color:'#e8e6f0',lineHeight:1.55}}>{node.q}</div>
-              </div>
-              {dtPath.length > 0 && (
-                <div style={{fontSize:'.75rem',color:'#3a3660',marginBottom:'.7rem',fontFamily:'DM Mono,monospace'}}>
-                  Path: {dtPath.map((p,i) => <span key={i}><span style={{color:'#8b86a8'}}>{p}</span>{i<dtPath.length-1?' › ':''}</span>)}
-                </div>
-              )}
-              <div style={{display:'flex',gap:'.6rem',flexWrap:'wrap'}}>
-                <button className="btn-primary" onClick={() => answer('yes')}>Yes</button>
-                <button className="btn-ghost" onClick={() => answer('no')}>No</button>
-                {dtPath.length > 0 && <button className="btn-ghost" onClick={reset}>↺ Restart</button>}
-              </div>
-            </>
-          ) : (
+  function CaseCard({caseData: c}) {
+    const [open, setOpen] = useState(false);
+    return (
+      <div className="card" style={{marginBottom:'.85rem'}}>
+        <div onClick={() => setOpen(!open)} style={{cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'flex-start'}}>
+          <div style={{display:'flex',gap:'.7rem',alignItems:'flex-start'}}>
+            <span style={{fontSize:'1.3rem'}}>{c.icon}</span>
             <div>
-              <div style={{display:'flex',alignItems:'center',gap:'.8rem',marginBottom:'.8rem'}}>
-                <div style={{fontSize:'2rem'}}>{node.icon}</div>
-                <div>
-                  <div style={{fontSize:'.75rem',color:'#3a3660',fontFamily:'DM Mono,monospace'}}>Recommendation</div>
-                  <div style={{fontSize:'1.3rem',fontWeight:800,color:resultColors[node.result] || '#13d6c1'}}>{node.result}</div>
-                </div>
+              <div style={{fontWeight:700,fontSize:'.9rem'}}>{c.title}</div>
+              <Badge color="navy">{c.sector}</Badge>
+            </div>
+          </div>
+          <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontSize:'.85rem',flexShrink:0,marginLeft:'.5rem'}}>{open ? '▲' : '▼'}</span>
+        </div>
+        {open && (
+          <div style={{marginTop:'.85rem'}}>
+            <div className="analogy-box" style={{marginBottom:'.7rem'}}>
+              <span style={{color:'#13d6c1',fontWeight:600,fontSize:'.75rem',letterSpacing:'.06em',textTransform:'uppercase',marginRight:'.5rem'}}>🎯 Problem</span>
+              {c.problem}
+            </div>
+            <SubTitle>Architecture</SubTitle>
+            <ol style={{paddingLeft:'1rem',display:'flex',flexDirection:'column',gap:'.35rem',marginBottom:'.7rem'}}>
+              {c.arch.map((step,i) => (
+                <li key={i} style={{fontSize:'.82rem',color:'#c8c5e0',lineHeight:1.55}}>
+                  <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontWeight:700,marginRight:'.4rem'}}>{i+1}.</span>{step}
+                </li>
+              ))}
+            </ol>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'.6rem'}}>
+              <div className="svc-box">
+                <div className="svc-label">Cost (monthly)</div>
+                <p style={{fontSize:'.78rem',color:'#ff9900',fontFamily:'DM Mono,monospace'}}>{c.cost}</p>
               </div>
-              <p style={{fontSize:'.84rem',color:'#c8c5e0',lineHeight:1.6,marginBottom:'.85rem'}}>{node.why}</p>
-              <button className="btn-ghost" onClick={reset}>↺ Start over</button>
+              <div className="svc-box">
+                <div className="svc-label">GDPR / Compliance</div>
+                <p style={{fontSize:'.78rem',color:'#6ee7b7'}}>{c.gdpr}</p>
+              </div>
+            </div>
+            <div className="tip-box" style={{marginTop:'.7rem'}}>
+              <span style={{fontWeight:700,marginRight:'.4rem'}}>🏆 Business outcome:</span>{c.win}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  function TabCheatSheet() {
+    const [filter, setFilter] = useState('all');
+    const categories = ['all','compute','storage','data','messaging','ml','monitoring'];
+    const services = [
+      {n:'Lambda',cat:'compute',use:'Event-driven serverless functions',arn:'arn:aws:lambda:eu-west-1:ACCT:function:NAME',cli:'aws lambda invoke --function-name NAME out.json'},
+      {n:'EC2',cat:'compute',use:'Virtual machines, persistent workloads',arn:'arn:aws:ec2:eu-west-1:ACCT:instance/i-ID',cli:'aws ec2 describe-instances --filters Name=instance-state-name,Values=running'},
+      {n:'ECS',cat:'compute',use:'Container orchestration (AWS-native)',arn:'arn:aws:ecs:eu-west-1:ACCT:cluster/NAME',cli:'aws ecs list-tasks --cluster NAME'},
+      {n:'EKS',cat:'compute',use:'Managed Kubernetes',arn:'arn:aws:eks:eu-west-1:ACCT:cluster/NAME',cli:'aws eks update-kubeconfig --name CLUSTER'},
+      {n:'Fargate',cat:'compute',use:'Serverless containers (no EC2 management)',arn:'(via ECS/EKS task definition)',cli:'aws ecs run-task --cluster NAME --launch-type FARGATE'},
+      {n:'S3',cat:'storage',use:'Object storage, data lake, static hosting',arn:'arn:aws:s3:::BUCKET-NAME',cli:'aws s3 cp file.csv s3://bucket/prefix/ --sse aws:kms'},
+      {n:'EBS',cat:'storage',use:'Block storage for EC2 instances',arn:'arn:aws:ec2:eu-west-1:ACCT:volume/vol-ID',cli:'aws ec2 create-volume --size 50 --volume-type gp3 --availability-zone eu-west-1a'},
+      {n:'EFS',cat:'storage',use:'Shared NFS file system for EC2',arn:'arn:aws:elasticfilesystem:eu-west-1:ACCT:file-system/fs-ID',cli:'aws efs create-file-system --performance-mode generalPurpose'},
+      {n:'RDS',cat:'data',use:'Managed relational DB (MySQL, PostgreSQL, SQL Server)',arn:'arn:aws:rds:eu-west-1:ACCT:db:INSTANCE',cli:'aws rds describe-db-instances --db-instance-identifier NAME'},
+      {n:'Aurora',cat:'data',use:'MySQL/PostgreSQL compatible, 5x faster than RDS',arn:'arn:aws:rds:eu-west-1:ACCT:cluster:NAME',cli:'aws rds create-db-cluster --engine aurora-postgresql'},
+      {n:'DynamoDB',cat:'data',use:'Serverless key-value / document DB',arn:'arn:aws:dynamodb:eu-west-1:ACCT:table/NAME',cli:'aws dynamodb get-item --table-name NAME --key \'{"id":{"S":"123"}}\''},
+      {n:'Redshift',cat:'data',use:'Columnar data warehouse for analytics',arn:'arn:aws:redshift:eu-west-1:ACCT:cluster:NAME',cli:'aws redshift describe-clusters --cluster-identifier NAME'},
+      {n:'Glue',cat:'data',use:'Managed ETL + Data Catalog',arn:'arn:aws:glue:eu-west-1:ACCT:job/NAME',cli:'aws glue start-job-run --job-name NAME'},
+      {n:'Athena',cat:'data',use:'SQL queries directly on S3',arn:'arn:aws:athena:eu-west-1:ACCT:workgroup/primary',cli:'aws athena start-query-execution --query-string "SELECT * FROM table LIMIT 10"'},
+      {n:'Kinesis Streams',cat:'messaging',use:'Real-time event streaming',arn:'arn:aws:kinesis:eu-west-1:ACCT:stream/NAME',cli:'aws kinesis put-record --stream-name NAME --data payload --partition-key pk1'},
+      {n:'Kinesis Firehose',cat:'messaging',use:'Managed streaming delivery to S3/Redshift',arn:'arn:aws:firehose:eu-west-1:ACCT:deliverystream/NAME',cli:'aws firehose put-record --delivery-stream-name NAME --record Data=base64'},
+      {n:'SQS',cat:'messaging',use:'Message queue for async processing',arn:'arn:aws:sqs:eu-west-1:ACCT:QUEUE-NAME',cli:'aws sqs send-message --queue-url URL --message-body "hello"'},
+      {n:'SNS',cat:'messaging',use:'Pub/Sub notification broadcast',arn:'arn:aws:sns:eu-west-1:ACCT:TOPIC-NAME',cli:'aws sns publish --topic-arn ARN --message "alert"'},
+      {n:'Step Functions',cat:'messaging',use:'Serverless workflow orchestration',arn:'arn:aws:states:eu-west-1:ACCT:stateMachine:NAME',cli:'aws stepfunctions start-execution --state-machine-arn ARN'},
+      {n:'SageMaker',cat:'ml',use:'End-to-end ML platform (training, deployment)',arn:'arn:aws:sagemaker:eu-west-1:ACCT:endpoint/NAME',cli:'aws sagemaker list-training-jobs --status-equals Completed'},
+      {n:'CloudWatch',cat:'monitoring',use:'Metrics, logs, alarms, dashboards',arn:'arn:aws:logs:eu-west-1:ACCT:log-group:/aws/lambda/NAME',cli:'aws logs tail /aws/lambda/FN-NAME --follow'},
+      {n:'CloudTrail',cat:'monitoring',use:'API audit log for compliance (GDPR)',arn:'arn:aws:cloudtrail:eu-west-1:ACCT:trail/NAME',cli:'aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=DeleteBucket'},
+      {n:'IAM',cat:'monitoring',use:'Identity, access, roles, policies',arn:'arn:aws:iam::ACCT:role/ROLE-NAME',cli:'aws iam get-account-authorization-details --filter Role'},
+      {n:'VPC',cat:'monitoring',use:'Private network, subnets, security groups',arn:'arn:aws:ec2:eu-west-1:ACCT:vpc/vpc-ID',cli:'aws ec2 describe-vpcs'},
+    ];
+
+    const filtered = filter === 'all' ? services : services.filter(s => s.cat === filter);
+
+    return (
+      <div className="fade-up">
+        <SectionTitle>Cheat Sheet — 24 Core Services</SectionTitle>
+        <div className="tab-scroll" style={{marginBottom:'1rem'}}>
+          <div style={{display:'flex',gap:'.35rem',minWidth:'max-content'}}>
+            {categories.map(c => (
+              <button key={c} onClick={() => setFilter(c)}
+                style={{background: filter===c ? '#1d085e':'transparent',border:`1px solid ${filter===c ? 'rgba(19,214,193,.4)':'#1e1b46'}`,borderRadius:6,padding:'.3rem .7rem',color: filter===c ? '#13d6c1':'#8b86a8',cursor:'pointer',fontSize:'.75rem',fontFamily:'Sora,sans-serif',transition:'all .17s',textTransform:'capitalize'}}>
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(260px,1fr))',gap:'.65rem'}}>
+          {filtered.map(s => (
+            <div key={s.n} className="cs-card">
+              <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'.3rem'}}>
+                <span className="cs-fn">{s.n}</span>
+                <Badge color="navy">{s.cat}</Badge>
+              </div>
+              <p style={{fontSize:'.78rem',color:'#8b86a8',marginBottom:'.45rem'}}>{s.use}</p>
+              <div className="code-block" style={{padding:'.5rem .7rem',fontSize:'.7rem'}}>
+                <div><span className="aws-arn">{s.arn}</span></div>
+                <div style={{marginTop:'.3rem'}}><span className="aws-cmd">{s.cli}</span></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  /* ══════════════════════════════════════════════
+     PHASE 5 — CALCULATOR + CLOUD COMPARE + QUIZ
+  ══════════════════════════════════════════════ */
+
+  /* Inject into TabCosts — extend via cloud compare table + calculator */
+  function CostCalculator() {
+    const [invocations, setInvocations] = useState(5);
+    const [durationMs, setDurationMs] = useState(500);
+    const [memoryMb, setMemoryMb] = useState(512);
+    const [ec2Hours, setEc2Hours] = useState(730);
+
+    const invM = invocations * 1_000_000;
+    const gbSec = (memoryMb / 1024) * (durationMs / 1000) * invM;
+
+    const lambdaCost = Math.max(0, (invM - 1_000_000) * 0.0000002) + Math.max(0, (gbSec - 400_000) * 0.0000166667);
+    const ec2Cost = ec2Hours * 0.0152; // t3.micro on-demand eu-west-1
+    const fargateCost = (durationMs / 3600000) * invM * (0.04048 + 0.004445 * (memoryMb/1024));
+
+    const fmt = v => v < 0.01 ? '<$0.01' : `$${v.toFixed(2)}`;
+
+    return (
+      <div className="card" style={{marginTop:'1rem'}}>
+        <SubTitle>Cost Calculator: Lambda vs EC2 t3.micro vs Fargate</SubTitle>
+        <p style={{color:'#8b86a8',fontSize:'.82rem',marginBottom:'.85rem'}}>Adjust the sliders to model a real workload. Prices based on eu-west-1 (Dublin) on-demand rates.</p>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:'1rem',marginBottom:'1rem'}}>
+          {[
+            {label:`Invocations/mo: ${invocations}M`,min:0.1,max:100,step:0.1,val:invocations,set:setInvocations},
+            {label:`Avg duration: ${durationMs}ms`,min:50,max:15000,step:50,val:durationMs,set:setDurationMs},
+            {label:`Memory: ${memoryMb}MB`,min:128,max:3008,step:128,val:memoryMb,set:setMemoryMb},
+            {label:`EC2 hours/mo: ${ec2Hours}h`,min:10,max:730,step:10,val:ec2Hours,set:setEc2Hours},
+          ].map((s,i) => (
+            <div key={i}>
+              <div style={{display:'flex',justifyContent:'space-between',fontSize:'.78rem',color:'#8b86a8',marginBottom:'.4rem',fontFamily:'DM Mono,monospace'}}>{s.label}</div>
+              <input type="range" min={s.min} max={s.max} step={s.step} value={s.val} onChange={e => s.set(Number(e.target.value))}/>
+            </div>
+          ))}
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'.7rem'}}>
+          {[
+            {name:'Lambda',cost:lambdaCost,icon:'λ',color:'#13d6c1',note:'Scales to 0. Free tier applies.'},
+            {name:'EC2 t3.micro',cost:ec2Cost,icon:'🖥',color:'#ff9900',note:`On-demand. ${ec2Hours}h/mo running.`},
+            {name:'Fargate',cost:fargateCost,icon:'🐳',color:'#4285f4',note:'Per-task CPU+memory billing.'},
+          ].map((s,i) => (
+            <div key={i} style={{background:'#0d0b28',border:`1px solid ${s.color}40`,borderRadius:8,padding:'.85rem',textAlign:'center'}}>
+              <div style={{fontSize:'1.4rem',marginBottom:'.3rem'}}>{s.icon}</div>
+              <div style={{fontWeight:700,color:s.color,fontSize:'.88rem',marginBottom:'.2rem'}}>{s.name}</div>
+              <div style={{fontSize:'1.5rem',fontWeight:800,color:'#e8e6f0',fontFamily:'DM Mono,monospace',margin:'.4rem 0'}}>{fmt(s.cost)}</div>
+              <div style={{fontSize:'.72rem',color:'#3a3660'}}>per month</div>
+              <div style={{fontSize:'.74rem',color:'#8b86a8',marginTop:'.4rem'}}>{s.note}</div>
+            </div>
+          ))}
+        </div>
+        <Tip text="Lambda wins at low to medium invocations with short duration. EC2 wins for 24/7 steady workloads. Fargate wins for containerised batch tasks that run occasionally." />
+      </div>
+    );
+  }
+
+  function CloudCompareTable() {
+    const criteria = [
+      {criterion:'Data & Analytics ecosystem',aws:'Glue, Athena, Redshift, Kinesis — most mature',gcp:'BigQuery is the strongest analytics warehouse on any cloud',azure:'Synapse Analytics + Data Factory — tight Microsoft integration',winner:'gcp'},
+      {criterion:'ML/AI native tooling',aws:'SageMaker (full MLOps), Bedrock (foundation models)',gcp:'Vertex AI, TPUs, best for custom model research',azure:'Azure ML, OpenAI partnership (GPT-4 exclusive)',winner:'tie'},
+      {criterion:'Microsoft / Office 365 integration',aws:'Limited native integration',gcp:'Limited native integration',azure:'Native: Azure AD, Teams, Power BI, SharePoint',winner:'azure'},
+      {criterion:'Data egress pricing (EU)',aws:'$0.09/GB first 10TB from eu-west-1',gcp:'$0.08/GB — slightly cheaper, free in some services',azure:'$0.087/GB — comparable',winner:'gcp'},
+      {criterion:'GDPR / EU data residency',aws:'eu-west-1 (Dublin) + eu-central-1 (Frankfurt). DPC jurisdiction.',gcp:'europe-west1 (Belgium), europe-north1 (Finland). GDPR certified.',azure:'North Europe (Dublin), West Europe (Amsterdam). GDPR DPA standard.',winner:'tie'},
+      {criterion:'Serverless compute',aws:'Lambda — most ecosystem, 15min limit, best integrations',gcp:'Cloud Run — more flexible (any container, no timeout)',azure:'Azure Functions — good .NET integration',winner:'gcp'},
+      {criterion:'Market maturity & enterprise adoption',aws:'Largest market share (~31%). Most enterprise tooling.',gcp:'Fastest growing. Strongest in data-native companies.',azure:'Second largest. Dominant in enterprise Microsoft shops.',winner:'aws'},
+      {criterion:'Ireland / EU presence',aws:'Primary EU GDPR anchor. DPC in Dublin regulates AWS EU.',gcp:'European HQ in Dublin. EMEA hub.',azure:'Two Irish regions (Dublin + unnamed). EMEA engineering hub.',winner:'tie'},
+    ];
+
+    return (
+      <div className="card" style={{marginTop:'1rem'}}>
+        <SubTitle>AWS vs GCP vs Azure — Decision Framework</SubTitle>
+        <p style={{color:'#8b86a8',fontSize:'.82rem',marginBottom:'.85rem'}}>Objective criteria for cloud selection. Not vendor advocacy.</p>
+        <div className="tab-scroll">
+          <table className="dt">
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th style={{color:'#ff9900'}}>AWS</th>
+                <th style={{color:'#4285f4'}}>GCP</th>
+                <th style={{color:'#0089d6'}}>Azure</th>
+                <th>Edge</th>
+              </tr>
+            </thead>
+            <tbody>
+              {criteria.map((r,i) => (
+                <tr key={i}>
+                  <td style={{color:'#c8c5e0',fontFamily:'Sora,sans-serif',fontSize:'.77rem'}}>{r.criterion}</td>
+                  <td style={{color: r.winner==='aws' ? '#ff9900':'#8b86a8',fontWeight: r.winner==='aws' ? 700:400}}>{r.aws}</td>
+                  <td style={{color: r.winner==='gcp' ? '#4285f4':'#8b86a8',fontWeight: r.winner==='gcp' ? 700:400}}>{r.gcp}</td>
+                  <td style={{color: r.winner==='azure' ? '#0089d6':'#8b86a8',fontWeight: r.winner==='azure' ? 700:400}}>{r.azure}</td>
+                  <td style={{textAlign:'center'}}>
+                    {r.winner==='aws' ? <Badge color="orange">AWS</Badge> : r.winner==='gcp' ? <span style={{color:'#4285f4',fontSize:'.72rem',fontFamily:'DM Mono,monospace',fontWeight:700}}>GCP</span> : r.winner==='azure' ? <span style={{color:'#0089d6',fontSize:'.72rem',fontFamily:'DM Mono,monospace',fontWeight:700}}>Azure</span> : <Badge color="navy">Tie</Badge>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  }
+
+  /* Override TabCosts to include calculator + compare */
+  const TabCostsOriginal = TabCosts;
+  function TabCosts() {
+    return (
+      <div className="fade-up">
+        <SectionTitle>Costs & Optimisation</SectionTitle>
+        <Analogy text="AWS Cost Explorer is your bank statement. Trusted Advisor is a financial advisor who checks if you're leaving money on the table. Savings Plans are like a gym membership — commit to spending $X/hr over 1-3 years, pay up to 66% less." />
+
+        {/* Pricing models */}
+        <div className="card" style={{marginBottom:'1rem'}}>
+          <SubTitle>Pricing Models Compared</SubTitle>
+          <div className="tab-scroll">
+            <table className="dt">
+              <thead><tr><th>Model</th><th>Commitment</th><th>Discount</th><th>Best For</th><th>Risk</th></tr></thead>
+              <tbody>
+                {[
+                  {m:'On-Demand',commit:'None',disc:'0%',use:'Dev, spiky, unpredictable',risk:'Highest unit cost'},
+                  {m:'Savings Plans (Compute)',commit:'1 or 3 yr hourly spend',disc:'up to 66%',use:'Stable baseline workloads',risk:'Unused if workload shrinks'},
+                  {m:'Reserved Instances (Standard)',commit:'1 or 3 yr specific instance',disc:'up to 72%',use:'Steady-state, known size',risk:'Inflexible on instance type'},
+                  {m:'Spot Instances',commit:'None (interruptible)',disc:'up to 90%',use:'Batch jobs, ML training, stateless workers',risk:'2-min interruption notice'},
+                  {m:'Dedicated Hosts',commit:'On-demand or reserved',disc:'~30% vs On-Demand',use:'License-bound software, compliance',risk:'Highest per-unit cost'},
+                ].map((r,i) => (
+                  <tr key={i}>
+                    <td style={{color:'#13d6c1',fontWeight:600}}>{r.m}</td>
+                    <td style={{color:'#8b86a8'}}>{r.commit}</td>
+                    <td style={{color:'#6ee7b7'}}>{r.disc}</td>
+                    <td style={{color:'#c8c5e0'}}>{r.use}</td>
+                    <td style={{color:'#fca5a5'}}>{r.risk}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Err text="Buying 3-year Reserved Instances for a startup. Compute Savings Plans cover any EC2/Lambda/Fargate — far more flexible for evolving architectures." />
+          <Tip text="Tag everything: Environment, Team, Project, CostCenter. AWS Cost Explorer becomes 10x more actionable with consistent tagging." />
+        </div>
+
+        {/* Cost tools */}
+        <div className="card" style={{marginBottom:'1rem'}}>
+          <SubTitle>Cost Governance Tools</SubTitle>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:'.7rem'}}>
+            {[
+              {name:'Cost Explorer',icon:'📈',desc:'Visualise costs by service, tag, region, or time. Forecasts next 12 months.',tip:'Filter by tag:CostCenter to allocate charges per team.'},
+              {name:'Budgets',icon:'🎯',desc:'Set spending alerts by account, service, or tag. Trigger SNS or email notifications.',tip:'Create separate budgets per environment: prod, dev, staging.'},
+              {name:'Trusted Advisor',icon:'🔍',desc:'Automated checks for cost, security, performance, fault tolerance. Identifies idle EC2 and open S3 buckets.',tip:'Business/Enterprise support required for full checks.'},
+              {name:'Compute Optimizer',icon:'⚡',desc:'ML-powered right-sizing recommendations for EC2, Lambda, EBS from 14 days of CloudWatch metrics.',tip:'Can identify 30-40% overprovisioning in typical accounts.'},
+            ].map((t,i) => (
+              <div key={i} className="svc-box">
+                <div style={{fontSize:'1.1rem',marginBottom:'.4rem'}}>{t.icon}</div>
+                <div className="svc-label">{t.name}</div>
+                <p style={{fontSize:'.78rem',color:'#8b86a8',marginBottom:'.4rem'}}>{t.desc}</p>
+                <div className="tip-box" style={{marginTop:0}}><span style={{fontWeight:700,marginRight:'.4rem'}}>✓</span>{t.tip}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <CostCalculator />
+        <CloudCompareTable />
+      </div>
+    );
+  }
+
+  /* ── QUIZ ── */
+  function TabQuiz() {
+    const questions = [
+      {q:'Your Lambda function processes S3 events. It needs to write results to DynamoDB. What is the correct way to grant permissions?',
+       opts:['Hardcode AWS credentials in the Lambda environment variables','Attach an IAM Role with a least-privilege policy to the Lambda execution role','Create an IAM User and share the access key via SSM Parameter Store','Grant AdministratorAccess to the Lambda function'],
+       ans:1, exp:'IAM Roles are the correct mechanism for service-to-service permissions. Hardcoded credentials are a critical security failure — they get committed to git and exposed in CloudTrail logs. Always use execution roles with the minimum permissions required.'},
+      {q:'You need to query 5TB of historical campaign data in S3 once per month for a board report. Which approach minimises cost?',
+       opts:['Load data into RDS and run SQL queries','Use Athena directly on S3 with data in Parquet format, partitioned by month','Spin up a Redshift cluster for the queries, then delete it','Use EMR Spark cluster for the monthly query'],
+       ans:1, exp:'Athena on partitioned Parquet is the optimal choice here. Athena charges $5/TB scanned — but partitioning reduces scanned data dramatically (only the relevant month is read). Converting CSV to Parquet can reduce scan volume by 85-90%. For once-monthly queries, there is no reason to maintain a persistent Redshift cluster.'},
+      {q:'A marketing campaign generates 50,000 events per second at peak. You need sub-second delivery to a Lambda function for real-time scoring. What is the correct architecture?',
+       opts:['50,000 direct Lambda invocations per second','Kinesis Data Streams (sharded appropriately) → Lambda event source mapping','SQS FIFO queue → Lambda (polling)','API Gateway → Lambda with throttling disabled'],
+       ans:1, exp:'Kinesis Data Streams with Lambda event source mapping is designed exactly for this pattern. Each shard handles 1,000 records/sec — 50 shards would handle this load. SQS would also work but lacks per-partition ordering. Direct Lambda invocations at this rate would hit concurrency limits and become extremely expensive.'},
+      {q:'Your company stores customer PII in S3 in eu-west-1 under GDPR. A colleague configures Cross-Region Replication to us-east-1 for redundancy. What is the GDPR implication?',
+       opts:['No issue — AWS encrypts data at rest','This constitutes a transfer of personal data to a third country (USA) — a potential GDPR Article 46 violation without adequate safeguards','AWS handles GDPR compliance automatically across all regions','Replication is fine as long as the bucket is private'],
+       ans:1, exp:'Under GDPR, transferring EU personal data to the USA requires adequate safeguards (Article 46) — Standard Contractual Clauses (SCCs) or an adequacy decision. The AWS Data Processing Addendum includes SCCs, but your legal team must confirm this covers your specific use case. For high-risk data (health, financial), additional safeguards like pseudonymisation before replication may be required. Ireland\'s DPC enforces this strictly.'},
+      {q:'You have a Lambda function with a 128MB memory allocation that processes 10M events/month, each taking 800ms. You increase memory to 512MB and processing time drops to 200ms. Which configuration costs less?',
+       opts:['128MB / 800ms — less memory is always cheaper','512MB / 200ms — same total GB-seconds','They cost exactly the same','512MB / 200ms — costs less because Lambda pricing is per GB-second'],
+       ans:3, exp:'Lambda charges per GB-second. 128MB × 0.8s × 10M = 1,024,000 GB-s. 512MB × 0.2s × 10M = 1,024,000 GB-s. The cost is identical in GB-seconds! But the 512MB version is 4x faster, has lower cold start probability, and likely serves downstream systems more responsively. Memory optimisation in Lambda is not always a cost tradeoff — it can be a free performance upgrade.'},
+    ];
+
+    const [idx, setIdx] = useState(0);
+    const [selected, setSelected] = useState(null);
+    const [score, setScore] = useState(0);
+    const [done, setDone] = useState(false);
+    const [answers, setAnswers] = useState([]);
+
+    const q = questions[idx];
+
+    const pick = (i) => {
+      if (selected !== null) return;
+      setSelected(i);
+      const correct = i === q.ans;
+      if (correct) setScore(s => s+1);
+      setAnswers(prev => [...prev, {q: q.q, selected: i, correct, ans: q.ans}]);
+    };
+
+    const next = () => {
+      if (idx < questions.length - 1) { setIdx(i => i+1); setSelected(null); }
+      else setDone(true);
+    };
+
+    const reset = () => { setIdx(0); setSelected(null); setScore(0); setDone(false); setAnswers([]); };
+
+    if (done) return (
+      <div className="fade-up">
+        <SectionTitle>Quiz Results</SectionTitle>
+        <div className="card" style={{textAlign:'center',padding:'1.5rem',marginBottom:'1rem'}}>
+          <div style={{fontSize:'2.5rem',marginBottom:'.5rem'}}>{score>=4?'🏆':score>=3?'🎯':'📚'}</div>
+          <div style={{fontSize:'2rem',fontWeight:800,color:score>=4?'#13d6c1':score>=3?'#ff9900':'#fca5a5',fontFamily:'DM Mono,monospace'}}>{score}/{questions.length}</div>
+          <div style={{color:'#8b86a8',fontSize:'.85rem',marginTop:'.4rem'}}>{score===5?'Perfect. You think like a Solutions Architect.':score>=3?'Strong fundamentals. Review the explanations below.':'Review the Compute and Cost tabs and try again.'}</div>
+        </div>
+        {answers.map((a,i) => (
+          <div key={i} className="card" style={{marginBottom:'.7rem',borderColor: a.correct ? 'rgba(16,185,129,.3)':'rgba(239,68,68,.3)'}}>
+            <div style={{display:'flex',gap:'.5rem',alignItems:'flex-start',marginBottom:'.5rem'}}>
+              <span style={{fontSize:'1rem'}}>{a.correct ? '✅':'❌'}</span>
+              <span style={{fontSize:'.83rem',fontWeight:600}}>{a.q}</span>
+            </div>
+            <div style={{fontSize:'.8rem',color:'#8b86a8'}}>{questions[i].exp}</div>
+          </div>
+        ))}
+        <button className="btn-primary" onClick={reset} style={{marginTop:'.5rem'}}>↺ Retry quiz</button>
+      </div>
+    );
+
+    return (
+      <div className="fade-up">
+        <SectionTitle>Quiz — AWS Architecture & Cost</SectionTitle>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'.85rem'}}>
+          <span style={{color:'#3a3660',fontFamily:'DM Mono,monospace',fontSize:'.78rem'}}>Question {idx+1} of {questions.length}</span>
+          <div style={{display:'flex',gap:'.3rem'}}>
+            {questions.map((_,i) => <div key={i} style={{width:28,height:4,borderRadius:2,background: i<idx?'#13d6c1':i===idx?'rgba(19,214,193,.5)':'#1e1b46'}}/>)}
+          </div>
+        </div>
+        <div className="card" style={{marginBottom:'1rem'}}>
+          <p style={{fontWeight:600,fontSize:'.9rem',lineHeight:1.6,marginBottom:'1rem'}}>{q.q}</p>
+          <div style={{display:'flex',flexDirection:'column',gap:'.5rem'}}>
+            {q.opts.map((opt,i) => (
+              <button key={i} disabled={selected !== null}
+                className={`qopt${selected!==null ? (i===q.ans?' correct':i===selected?' wrong':''):''}`}
+                onClick={() => pick(i)}>{opt}</button>
+            ))}
+          </div>
+          {selected !== null && (
+            <div style={{marginTop:'.85rem'}}>
+              <div className={selected===q.ans ? 'tip-box' : 'error-box'}>
+                <span style={{fontWeight:700,marginRight:'.4rem'}}>{selected===q.ans ? '✓ Correct:' : '✗ Explanation:'}</span>
+                {q.exp}
+              </div>
+              <button className="btn-primary" onClick={next} style={{marginTop:'.75rem'}}>
+                {idx < questions.length-1 ? 'Next question →' : 'See results'}
+              </button>
             </div>
           )}
         </div>
       </div>
+    );
+  }
 
-      {/* Service cards */}
-      {services.map(s => <ComputeCard key={s.name} svc={s} />)}
-    </div>
-  );
-}
+  /* Register Quiz tab — override renderTab in App to pick it up */
+  /* NOTE: Quiz is exposed as TabQuiz — App shell already handles default Placeholder
+     so we patch via naming convention. App.renderTab checks typeof TabQuiz. */
 
-function ComputeCard({svc: s}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="card" style={{marginBottom:'.8rem'}}>
-      <div onClick={() => setOpen(!open)} style={{cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-        <div style={{display:'flex',gap:'.6rem',alignItems:'center'}}>
-          <span style={{fontSize:'1.2rem',fontFamily:'DM Mono,monospace',color:'#13d6c1'}}>{s.icon}</span>
-          <div>
-            <span style={{fontWeight:700,fontSize:'.9rem'}}>{s.name}</span>
-            <span style={{color:'#3a3660',fontSize:'.78rem',marginLeft:'.5rem'}}>{s.full}</span>
+  /* ══════════════════════════════════════════════
+     APP SHELL
+  ══════════════════════════════════════════════ */
+  function App() {
+    const [tab, setTab] = useState('fundamentals');
+
+    const renderTab = () => {
+      switch(tab) {
+        case 'fundamentals':   return typeof TabFundamentals   !== 'undefined' ? <TabFundamentals />   : <Placeholder name="Fundamentals" />;
+        case 'compute':        return typeof TabCompute        !== 'undefined' ? <TabCompute />        : <Placeholder name="Compute" />;
+        case 'storage':        return typeof TabStorage        !== 'undefined' ? <TabStorage />        : <Placeholder name="Storage & Data" />;
+        case 'pipeline':       return typeof TabPipeline       !== 'undefined' ? <TabPipeline />       : <Placeholder name="Data Pipeline" />;
+        case 'architectures':  return typeof TabArchitectures  !== 'undefined' ? <TabArchitectures />  : <Placeholder name="Architectures" />;
+        case 'costs':          return typeof TabCosts          !== 'undefined' ? <TabCosts />          : <Placeholder name="Costs" />;
+        case 'cases':          return typeof TabCases          !== 'undefined' ? <TabCases />          : <Placeholder name="Real Cases" />;
+        case 'cheatsheet':     return typeof TabCheatSheet     !== 'undefined' ? <TabCheatSheet />     : <Placeholder name="Cheat Sheet" />;
+        case 'quiz':           return typeof TabQuiz           !== 'undefined' ? <TabQuiz />           : <Placeholder name="Quiz" />;
+        default: return null;
+      }
+    };
+
+    return (
+      <div style={{maxWidth:900,margin:'0 auto',padding:'0 1rem 3rem'}}>
+        {/* HERO */}
+        <header style={{padding:'2rem 0 1.6rem'}}>
+          <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'1.1rem',flexWrap:'wrap',gap:'.6rem'}}>
+             <div style={{display:'flex',gap:'1rem',alignItems:'center'}}>
+            <a href="https://valescabravo.github.io/" style={{display:'inline-flex',alignItems:'center',gap:'.4rem',color:'#8b86a8',fontSize:'.78rem',textDecoration:'none',fontFamily:'DM Mono,monospace',transition:'color .17s'}}
+               onMouseEnter={e=>e.currentTarget.style.color='#13d6c1'} onMouseLeave={e=>e.currentTarget.style.color='#8b86a8'}>
+              ← Portfolio
+            </a>
+            <a href="https://valescabravo.github.io/lab/" style={{display:'inline-flex',alignItems:'center',gap:'.4rem',color:'#8b86a8',fontSize:'.78rem',textDecoration:'none',fontFamily:'DM Mono,monospace',transition:'color .17s'}}
+         onMouseEnter={e=>e.currentTarget.style.color='#13d6c1'} onMouseLeave={e=>e.currentTarget.style.color='#8b86a8'}>
+        ← Back to the Lab
+            </a>
           </div>
-        </div>
-        <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontSize:'.85rem'}}>{open ? '▲' : '▼'}</span>
-      </div>
-      {open && (
-        <div style={{marginTop:'.85rem'}}>
-          <Analogy text={s.analogy} />
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'.6rem',marginBottom:'.7rem'}}>
-            <div className="svc-box"><div className="svc-label">When to use</div><p style={{fontSize:'.78rem',color:'#c8c5e0'}}>{s.when}</p></div>
-            <div className="svc-box">
-              <div className="svc-label">Cloud equivalents</div>
-              <div style={{fontSize:'.78rem',color:'#c8c5e0'}}>
-                <div><span className="cloud-gcp">GCP:</span> {s.compare.gcp}</div>
-                <div><span className="cloud-azure">Azure:</span> {s.compare.azure}</div>
-              </div>
+          </div>
+          <div style={{display:'flex',alignItems:'center',gap:'1rem',marginBottom:'.5rem'}}>
+            <div style={{width:48,height:48,borderRadius:10,background:'linear-gradient(135deg,#ff9900,#ff6600)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.4rem',flexShrink:0}}>☁</div>
+            <div>
+              <h1 style={{fontSize:'clamp(1.35rem,4vw,1.75rem)',fontWeight:800,lineHeight:1.15,letterSpacing:'-.01em'}}>
+                AWS Analytics Lab
+              </h1>
+              <p style={{color:'#8b86a8',fontSize:'.83rem',marginTop:'.2rem'}}>Cloud data & analytics on AWS — from architecture decisions to cost optimisation</p>
             </div>
           </div>
-          <CostBadge label={s.cost} />
-          <Err text={s.error} />
-          <Tip text={s.tip} />
-        </div>
-      )}
-    </div>
-  );
-}
+        </header>
 
-/* ══════════════════════════════════════════════
-   PHASE 3 — STORAGE & DATA + PIPELINE
-══════════════════════════════════════════════ */
-
-function TabStorage() {
-  const s3Classes = [
-    {cls:'Standard',use:'Frequent access',latency:'Milliseconds',cost:'$0.023/GB',min:'-',icon:'🟢'},
-    {cls:'Intelligent-Tiering',use:'Unknown/changing',latency:'Milliseconds',cost:'$0.023→0.0125/GB',min:'-',icon:'🔵'},
-    {cls:'Standard-IA',use:'Infrequent access',latency:'Milliseconds',cost:'$0.0125/GB',min:'30 days',icon:'🟡'},
-    {cls:'One Zone-IA',use:'Non-critical, infrequent',latency:'Milliseconds',cost:'$0.01/GB',min:'30 days',icon:'🟠'},
-    {cls:'Glacier Instant',use:'Archive, quick retrieve',latency:'Milliseconds',cost:'$0.004/GB',min:'90 days',icon:'🔴'},
-    {cls:'Glacier Flexible',use:'Archive',latency:'Min–hours',cost:'$0.0036/GB',min:'90 days',icon:'🔴'},
-    {cls:'Glacier Deep Archive',use:'Compliance archive',latency:'12 hours',cost:'$0.00099/GB',min:'180 days',icon:'⚫'},
-  ];
-
-  const dbTable = [
-    {db:'RDS / Aurora',type:'Relational SQL',use:'Transactional data, normalized schemas',scale:'Vertical + read replicas',gdpr:'✓ Encryption, audit logs',cost:'~$35/mo (db.t3.micro)'},
-    {db:'DynamoDB',type:'Key-Value / Document',use:'High-throughput APIs, session data, IoT',scale:'Automatic, unlimited',gdpr:'✓ Point-in-time recovery',cost:'On-demand: $1.25/M writes'},
-    {db:'Redshift',type:'Columnar Data Warehouse',use:'Analytics on billions of rows, BI dashboards',scale:'Cluster resize / Serverless',gdpr:'✓ VPC, encryption',cost:'~$0.25/node/hr (ra3.xlplus)'},
-    {db:'ElastiCache',type:'In-memory (Redis/Memcached)',use:'Caching, real-time leaderboards, session store',scale:'Cluster mode',gdpr:'Encryption in-transit/at-rest',cost:'~$13/mo (cache.t3.micro)'},
-    {db:'OpenSearch',type:'Search & Analytics',use:'Log analytics, full-text search, SIEM',scale:'Data nodes + dedicated master',gdpr:'Fine-grained access control',cost:'~$0.10/hr per data node'},
-  ];
-
-  const [storageType, setStorageType] = useState(null);
-  const storageOptions = [
-    {id:'ebs',name:'EBS',sub:'Elastic Block Store',analogy:'A hard drive attached to one EC2 instance. Fast, persistent, but only one machine at a time.',use:'EC2 root volumes, databases on EC2',limit:'Single AZ, single instance (except Multi-Attach io1/io2)',cost:'gp3: $0.08/GB/mo'},
-    {id:'efs',name:'EFS',sub:'Elastic File System',analogy:'A shared network drive — multiple EC2 instances mount it simultaneously, like a company file server in the cloud.',use:'Shared content, ML training data, CMS storage',limit:'Linux only (NFS protocol), higher latency than EBS',cost:'Standard: $0.30/GB/mo. Infrequent: $0.025/GB/mo'},
-    {id:'fsx',name:'FSx',sub:'Fully Managed File Systems',analogy:'Managed Windows file server, Lustre HPC filesystem, or NetApp ONTAP — enterprise file protocols in the cloud.',use:'Windows workloads (FSx for Windows), HPC/ML (FSx for Lustre)',limit:'More expensive than EFS. Specific protocols only.',cost:'Lustre: $0.14/GB/mo. Windows: $0.13/GB/mo'},
-  ];
-
-  return (
-    <div className="fade-up">
-      <SectionTitle>Storage & Data</SectionTitle>
-
-      {/* S3 Storage Classes */}
-      <div className="card" style={{marginBottom:'1.1rem'}}>
-        <SubTitle>S3 Storage Classes — Cost vs Access</SubTitle>
-        <Analogy text="S3 is your infinite filing cabinet in the cloud. Standard is your desk drawer (instant access, expensive). Glacier Deep Archive is a vault in a mountain — almost free storage but takes 12 hours to retrieve." />
-        <div className="tab-scroll">
-          <table className="dt">
-            <thead>
-              <tr>
-                <th>Class</th><th>Best For</th><th>Retrieval</th><th>Cost/GB</th><th>Min. Duration</th>
-              </tr>
-            </thead>
-            <tbody>
-              {s3Classes.map((r,i) => (
-                <tr key={i}>
-                  <td><span style={{marginRight:'.4rem'}}>{r.icon}</span>{r.cls}</td>
-                  <td style={{color:'#8b86a8'}}>{r.use}</td>
-                  <td style={{color:'#c792ea'}}>{r.latency}</td>
-                  <td style={{color:'#13d6c1'}}>{r.cost}</td>
-                  <td style={{color:'#8b86a8'}}>{r.min}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <Tip text="Use S3 Lifecycle policies to automatically move objects: Standard → Standard-IA after 30 days → Glacier after 90 days. Can cut storage costs 85%." />
-        <Err text="Forgetting Glacier minimum storage durations. Deleting a Glacier object stored for 20 days still bills the full 90-day minimum." />
-      </div>
-
-      {/* Block vs File Storage */}
-      <div className="card" style={{marginBottom:'1.1rem'}}>
-        <SubTitle>Block Storage: EBS vs EFS vs FSx</SubTitle>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:'.7rem',marginBottom:'.85rem'}}>
-          {storageOptions.map(s => (
-            <div key={s.id} onClick={() => setStorageType(storageType===s.id ? null : s.id)}
-              style={{background: storageType===s.id ? 'rgba(29,8,94,.5)' : '#0d0b28',border:`1px solid ${storageType===s.id ? '#13d6c1' : '#1e1b46'}`,borderRadius:8,padding:'.8rem',cursor:'pointer',transition:'all .2s'}}>
-              <div style={{fontFamily:'DM Mono,monospace',fontWeight:700,color:'#13d6c1',fontSize:'.9rem'}}>{s.name}</div>
-              <div style={{fontSize:'.75rem',color:'#3a3660',marginBottom:'.4rem'}}>{s.sub}</div>
-              <CostBadge label={s.cost} />
-              {storageType===s.id && (
-                <div style={{marginTop:'.6rem'}}>
-                  <p style={{fontSize:'.78rem',color:'#c8c5e0',marginBottom:'.4rem'}}>{s.analogy}</p>
-                  <div className="svc-box" style={{marginTop:'.4rem'}}>
-                    <div className="svc-label">Use</div>
-                    <p style={{fontSize:'.75rem',color:'#8b86a8'}}>{s.use}</p>
-                  </div>
-                  <div className="svc-box" style={{marginTop:'.4rem'}}>
-                    <div className="svc-label">Limits</div>
-                    <p style={{fontSize:'.75rem',color:'#8b86a8'}}>{s.limit}</p>
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Database Decision Table */}
-      <div className="card" style={{marginBottom:'1.1rem'}}>
-        <SubTitle>Database Decision Matrix</SubTitle>
-        <Analogy text="Choosing a database is like choosing a filing system. SQL is an organized binder with indexed tabs. DynamoDB is a hash-indexed card catalog. Redshift is a compressed warehouse shelf — fast to scan all boxes, but not for finding one item quickly." />
-        <div className="tab-scroll">
-          <table className="dt">
-            <thead>
-              <tr>
-                <th>Service</th><th>Type</th><th>Best For</th><th>Scaling</th><th>GDPR</th><th>Cost Ref</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dbTable.map((r,i) => (
-                <tr key={i}>
-                  <td style={{color:'#13d6c1',fontWeight:600}}>{r.db}</td>
-                  <td style={{color:'#c792ea'}}>{r.type}</td>
-                  <td style={{color:'#8b86a8'}}>{r.use}</td>
-                  <td>{r.scale}</td>
-                  <td style={{color:'#6ee7b7'}}>{r.gdpr}</td>
-                  <td style={{color:'#ff9900'}}>{r.cost}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <Err text="Using RDS for analytics queries on hundreds of millions of rows. RDS is OLTP — it will crawl. Use Redshift or Athena on S3 for OLAP workloads." />
-      </div>
-    </div>
-  );
-}
-
-function TabPipeline() {
-  const [flowMode, setFlowMode] = useState('realtime');
-
-  const services = [
-    {name:'Glue',sub:'Managed ETL',icon:'🔄',analogy:'A robot that reads data from one format, transforms it, and writes it somewhere else — without provisioning servers.',
-     use:'ETL from S3/RDS to Redshift, schema discovery with Data Catalog, PySpark transformations.',
-     cost:'$0.44/DPU-hour (development endpoint) · $0.44/DPU-hour (ETL jobs) · Glue Catalog: $1/100K objects/mo',
-     error:'Running Glue jobs on schedule every hour when data arrives sporadically. Use Glue triggers on S3 events instead.',
-     tip:'Glue Data Catalog is free for the first 1M objects. Use it as the central metadata store for Athena, Redshift Spectrum, and EMR.'},
-    {name:'Kinesis Data Streams',sub:'Real-time data ingestion',icon:'🌊',analogy:'A real-time conveyor belt for streaming data. Producers put events on one end, consumers read them from the other — all in <1 second.',
-     use:'Clickstream analytics, IoT sensor data, real-time ad impression tracking, fraud detection pipelines.',
-     cost:'$0.015/shard/hr + $0.014/1M PUT records. 1 shard handles 1MB/s in, 2MB/s out.',
-     error:'Under-sharding: one shard can only handle 1,000 PutRecord requests/sec. High-volume streams need shard estimation before launch.',
-     tip:'Use Enhanced Fan-Out for low-latency consumers (2MB/s per consumer per shard, ~70ms). Standard iterators share 2MB/s across all consumers.'},
-    {name:'Kinesis Firehose',sub:'Managed delivery to S3/Redshift',icon:'🚰',analogy:'An automatic pipe that collects streaming data and delivers it in batches to your destination — no shard management, no consumer code.',
-     use:'Delivering logs to S3, streaming events to Redshift, feeding OpenSearch from clickstreams.',
-     cost:'$0.029/GB for first 500TB/mo. No shard management.',
-     error:'Using Kinesis Firehose when you need sub-second processing. Firehose buffers data (60s min). Use Kinesis Data Streams + Lambda for real-time.',
-     tip:'Enable Firehose data transformation with Lambda for in-flight enrichment before S3 delivery.'},
-    {name:'SQS',sub:'Message Queue',icon:'📬',analogy:'A post office inbox for applications. Producer drops a message, consumer picks it up when ready. Messages wait in the queue until processed.',
-     use:'Decoupling microservices, task queues for image processing, async order processing.',
-     cost:'First 1M requests/mo: free. Standard: $0.40/1M requests. FIFO: $0.50/1M requests.',
-     error:'Confusing SQS with Kinesis. SQS is for task queues (process-and-delete). Kinesis is for event streams (replayable, ordered per shard).',
-     tip:'Set a Dead Letter Queue (DLQ) to capture failed messages. Use visibility timeout correctly — set it longer than your processing time.'},
-    {name:'SNS',sub:'Pub/Sub Notifications',icon:'📢',analogy:'A megaphone — one message broadcast to all subscribers simultaneously. Email, SMS, Lambda, SQS, HTTP — all receive the same message at once.',
-     use:'Alert notifications, fan-out to multiple SQS queues, email/SMS campaigns from application events.',
-     cost:'$0.50/1M requests. Deliveries: Email $2/100K, SMS $0.00645/message (varies by country).',
-     error:'Using SNS for ordered or replayable event streaming. SNS has no replay — if a subscriber is down, the message is lost.',
-     tip:'Fan-out pattern: SNS → multiple SQS queues. Each queue serves a different consumer. Durable, ordered delivery per queue.'},
-    {name:'Step Functions',sub:'Workflow Orchestration',icon:'📋',analogy:'A flowchart made executable. You draw the steps, conditions, and error handlers — Step Functions runs them in order.',
-     use:'Multi-step ETL pipelines, ML training workflows, order processing with approvals, parallel data enrichment.',
-     cost:'$0.025 per 1,000 state transitions (Standard). Express: $0.00001/state transition + duration.',
-     error:'Using Express Workflows for long-running processes (>5min). Express max duration is 5 minutes. Use Standard for multi-day workflows.',
-     tip:'Combine with Lambda, Glue, and ECS tasks for end-to-end pipeline orchestration. Visual debugging in the console saves hours.'},
-    {name:'Athena',sub:'SQL on S3',icon:'🔍',analogy:'A SQL query engine that reads directly from your S3 files — no database, no loading. Like running Excel formulas directly on CSV files in your cloud drive.',
-     use:'Ad-hoc analytics on data lake, querying CloudTrail logs, analyzing marketing campaign CSVs.',
-     cost:'$5 per TB scanned. Partitioning and Parquet format can reduce costs 90%+.',
-     error:'Querying unpartitioned, uncompressed CSV files at scale. 1TB CSV query = $5. Same data as Parquet partitioned by date = ~$0.10.',
-     tip:'Always partition by date and convert to Parquet or ORC. Use Athena workgroups to enforce cost controls per team.'},
-  ];
-
-  return (
-    <div className="fade-up">
-      <SectionTitle>Data Pipeline</SectionTitle>
-
-      {/* Flow diagram */}
-      <div className="card" style={{marginBottom:'1.1rem'}}>
-        <SubTitle>Data Flow: Real-time vs Batch</SubTitle>
-        <div style={{display:'flex',gap:'.5rem',marginBottom:'.85rem'}}>
-          {['realtime','batch'].map(m => (
-            <button key={m} onClick={() => setFlowMode(m)}
-              style={{background: flowMode===m ? '#1d085e' : 'transparent',border:`1px solid ${flowMode===m ? 'rgba(19,214,193,.4)' : '#1e1b46'}`,borderRadius:6,padding:'.32rem .75rem',color: flowMode===m ? '#13d6c1' : '#8b86a8',cursor:'pointer',fontSize:'.77rem',fontFamily:'Sora,sans-serif',transition:'all .17s'}}>
-              {m === 'realtime' ? '⚡ Real-time' : '📦 Batch'}
-            </button>
-          ))}
-        </div>
-
-        {flowMode === 'realtime' ? (
-          <svg viewBox="0 0 560 120" style={{width:'100%',display:'block'}}>
-            <rect width="560" height="120" fill="#0d0b28" rx="8"/>
-            {/* Nodes */}
-            {[
-              {x:20,y:40,w:90,h:36,label:'Data Source',sub:'App / IoT',color:'#8b86a8'},
-              {x:140,y:40,w:90,h:36,label:'Kinesis',sub:'Data Streams',color:'#13d6c1'},
-              {x:260,y:10,w:90,h:36,label:'Lambda',sub:'Transform',color:'#c792ea'},
-              {x:260,y:70,w:90,h:36,label:'Firehose',sub:'Deliver',color:'#ff9900'},
-              {x:390,y:10,w:90,h:36,label:'DynamoDB',sub:'Real-time',color:'#13d6c1'},
-              {x:390,y:70,w:90,h:36,label:'S3 / Redshift',sub:'Warehouse',color:'#4ec9b0'},
-            ].map((n,i) => (
-              <g key={i}>
-                <rect x={n.x} y={n.y} width={n.w} height={n.h} fill="rgba(29,8,94,.5)" stroke={n.color} strokeWidth="1" rx="5"/>
-                <text x={n.x+n.w/2} y={n.y+14} fill={n.color} fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">{n.label}</text>
-                <text x={n.x+n.w/2} y={n.y+26} fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">{n.sub}</text>
-              </g>
+        {/* NAV TABS */}
+        <nav className="tab-scroll" style={{marginBottom:'1.5rem'}}>
+          <div style={{display:'flex',gap:'.35rem',minWidth:'max-content',padding:'.25rem 0'}}>
+            {TABS.map(t => (
+              <button key={t.id} onClick={() => setTab(t.id)}
+                style={{background: tab===t.id ? '#1d085e' : 'transparent',
+                  border: tab===t.id ? '1px solid rgba(19,214,193,.4)' : '1px solid #1e1b46',
+                  borderRadius:7,padding:'.38rem .82rem',color: tab===t.id ? '#13d6c1' : '#8b86a8',
+                  cursor:'pointer',fontSize:'.78rem',fontFamily:'Sora,sans-serif',fontWeight: tab===t.id ? 600 : 400,
+                  whiteSpace:'nowrap',transition:'all .17s'}}
+                onMouseEnter={e=>{if(tab!==t.id){e.currentTarget.style.borderColor='rgba(19,214,193,.3)';e.currentTarget.style.color='#c8c5e0'}}}
+                onMouseLeave={e=>{if(tab!==t.id){e.currentTarget.style.borderColor='#1e1b46';e.currentTarget.style.color='#8b86a8'}}}
+              >{t.label}</button>
             ))}
-            {/* Arrows */}
-            <path d="M110 58 H140" stroke="#13d6c1" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a2)" className="flow-arrow"/>
-            <path d="M230 52 L260 28" stroke="#c792ea" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a3)" className="flow-arrow"/>
-            <path d="M230 64 L260 82" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a4)" className="flow-arrow"/>
-            <path d="M350 28 H390" stroke="#13d6c1" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a2)" className="flow-arrow"/>
-            <path d="M350 88 H390" stroke="#4ec9b0" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#a2)" className="flow-arrow"/>
-            <defs>
-              <marker id="a2" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#13d6c1"/></marker>
-              <marker id="a3" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#c792ea"/></marker>
-              <marker id="a4" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#ff9900"/></marker>
-            </defs>
-            <text x="280" y="113" fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">Real-time pipeline · &lt;1s end-to-end latency</text>
-          </svg>
-        ) : (
-          <svg viewBox="0 0 560 120" style={{width:'100%',display:'block'}}>
-            <rect width="560" height="120" fill="#0d0b28" rx="8"/>
-            {[
-              {x:20,y:42,w:80,h:36,label:'Data Sources',sub:'S3 / RDS / API',color:'#8b86a8'},
-              {x:130,y:42,w:80,h:36,label:'AWS Glue',sub:'ETL Job',color:'#ff9900'},
-              {x:240,y:42,w:80,h:36,label:'S3 Data Lake',sub:'Parquet',color:'#13d6c1'},
-              {x:350,y:20,w:80,h:36,label:'Athena',sub:'SQL queries',color:'#c792ea'},
-              {x:350,y:64,w:80,h:36,label:'Redshift',sub:'Warehouse',color:'#4ec9b0'},
-              {x:460,y:42,w:80,h:36,label:'QuickSight',sub:'Dashboard',color:'#6ee7b7'},
-            ].map((n,i) => (
-              <g key={i}>
-                <rect x={n.x} y={n.y} width={n.w} height={n.h} fill="rgba(29,8,94,.5)" stroke={n.color} strokeWidth="1" rx="5"/>
-                <text x={n.x+n.w/2} y={n.y+14} fill={n.color} fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">{n.label}</text>
-                <text x={n.x+n.w/2} y={n.y+26} fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">{n.sub}</text>
-              </g>
-            ))}
-            <path d="M100 60 H130" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ab)" className="flow-arrow"/>
-            <path d="M210 60 H240" stroke="#13d6c1" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ab)" className="flow-arrow"/>
-            <path d="M320 55 L350 38" stroke="#c792ea" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ac)" className="flow-arrow"/>
-            <path d="M320 65 L350 82" stroke="#4ec9b0" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ad)" className="flow-arrow"/>
-            <path d="M430 38 L460 55" stroke="#6ee7b7" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ae)" className="flow-arrow"/>
-            <path d="M430 82 L460 65" stroke="#6ee7b7" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ae)" className="flow-arrow"/>
-            <defs>
-              <marker id="ab" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#13d6c1"/></marker>
-              <marker id="ac" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#c792ea"/></marker>
-              <marker id="ad" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#4ec9b0"/></marker>
-              <marker id="ae" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#6ee7b7"/></marker>
-            </defs>
-            <text x="280" y="113" fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">Batch pipeline · AWS Glue → S3 Data Lake → Athena / Redshift → QuickSight</text>
-          </svg>
-        )}
-      </div>
-
-      {/* Pipeline service cards */}
-      {services.map(s => (
-        <PipelineCard key={s.name} svc={s} />
-      ))}
-    </div>
-  );
-}
-
-function PipelineCard({svc: s}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="card" style={{marginBottom:'.75rem'}}>
-      <div onClick={() => setOpen(!open)} style={{cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-        <div style={{display:'flex',gap:'.6rem',alignItems:'center'}}>
-          <span style={{fontSize:'1.1rem'}}>{s.icon}</span>
-          <div>
-            <span style={{fontWeight:700,fontSize:'.88rem'}}>{s.name}</span>
-            <span style={{color:'#3a3660',fontSize:'.76rem',marginLeft:'.5rem'}}>{s.sub}</span>
           </div>
-        </div>
-        <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontSize:'.85rem'}}>{open ? '▲' : '▼'}</span>
+        </nav>
+
+        {/* TAB CONTENT */}
+        <main className="fade-up" key={tab}>
+          {renderTab()}
+        </main>
+
+        {/* FOOTER */}
+        <footer style={{marginTop:'3rem',paddingTop:'1.2rem',borderTop:'1px solid #1e1b46',display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:'.5rem'}}>
+          <span style={{color:'#3a3660',fontSize:'.75rem',fontFamily:'DM Mono,monospace'}}>© 2026 Valesca Bravo — Interactive Lab</span>
+          <a href="https://valescabravo.github.io/" style={{color:'#3a3660',fontSize:'.75rem',fontFamily:'DM Mono,monospace',textDecoration:'none'}}
+             onMouseEnter={e=>e.currentTarget.style.color='#13d6c1'} onMouseLeave={e=>e.currentTarget.style.color='#3a3660'}>valescabravo.github.io</a>
+        </footer>
       </div>
-      {open && (
-        <div style={{marginTop:'.85rem'}}>
-          <Analogy text={s.analogy} />
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'.6rem',marginBottom:'.6rem'}}>
-            <div className="svc-box"><div className="svc-label">Use cases</div><p style={{fontSize:'.78rem',color:'#c8c5e0'}}>{s.use}</p></div>
-            <div className="svc-box"><div className="svc-label">Cost reference</div><p style={{fontSize:'.78rem',color:'#ff9900',fontFamily:'DM Mono,monospace'}}>{s.cost}</p></div>
-          </div>
-          <Err text={s.error} />
-          <Tip text={s.tip} />
-        </div>
-      )}
-    </div>
-  );
-}
+    );
+  }
 
-/* ══════════════════════════════════════════════
-   PHASE 4 — ARCHITECTURES + COSTS + CASES + CHEAT SHEET
-══════════════════════════════════════════════ */
-
-function TabArchitectures() {
-  const [activeArch, setActiveArch] = useState('datalake');
-  const archs = [
-    {id:'datalake', label:'Data Lake'},
-    {id:'microservices', label:'Serverless API'},
-    {id:'ml', label:'ML Pipeline'},
-  ];
-  return (
-    <div className="fade-up">
-      <SectionTitle>Reference Architectures</SectionTitle>
-      <div style={{display:'flex',gap:'.5rem',marginBottom:'1rem',flexWrap:'wrap'}}>
-        {archs.map(a => (
-          <button key={a.id} onClick={() => setActiveArch(a.id)}
-            style={{background: activeArch===a.id ? '#1d085e':'transparent',border:`1px solid ${activeArch===a.id ? 'rgba(19,214,193,.4)':'#1e1b46'}`,borderRadius:6,padding:'.34rem .75rem',color: activeArch===a.id ? '#13d6c1':'#8b86a8',cursor:'pointer',fontSize:'.78rem',fontFamily:'Sora,sans-serif',transition:'all .17s'}}>
-            {a.label}
-          </button>
-        ))}
-      </div>
-      {activeArch==='datalake' && <ArchDataLake />}
-      {activeArch==='microservices' && <ArchServerless />}
-      {activeArch==='ml' && <ArchML />}
-    </div>
-  );
-}
-
-function ArchDataLake() {
-  return (
-    <div className="card">
-      <SubTitle>S3 Data Lake + Glue + Athena + QuickSight</SubTitle>
-      <Analogy text="Your S3 bucket is the lake — all raw data pours in. Glue is the water treatment plant that cleans and structures it. Athena is the tap — you turn it on (run SQL) and get clean water instantly, without moving the lake." />
-      <svg viewBox="0 0 540 200" style={{width:'100%',display:'block',margin:'.85rem 0'}}>
-        <rect width="540" height="200" fill="#0d0b28" rx="8"/>
-        {/* Row 1: Sources */}
-        {[{x:20,y:20,label:'CRM Data',sub:'Salesforce/CSV'},{x:115,y:20,label:'Ad Platform',sub:'Google/Meta'},{x:210,y:20,label:'Web Events',sub:'Clickstream'},{x:305,y:20,label:'Databases',sub:'RDS Export'}].map((n,i) => (
-          <g key={i}>
-            <rect x={n.x} y={n.y} width={85} height={30} fill="rgba(29,8,94,.3)" stroke="#3a3660" strokeWidth="1" rx="4"/>
-            <text x={n.x+42} y={n.y+13} fill="#8b86a8" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">{n.label}</text>
-            <text x={n.x+42} y={n.y+24} fill="#3a3660" fontSize="7" textAnchor="middle" fontFamily="DM Mono,monospace">{n.sub}</text>
-          </g>
-        ))}
-        {/* Arrow down to S3 */}
-        {[62,157,252,347].map((x,i) => <path key={i} d={`M${x} 50 V70`} stroke="#3a3660" strokeWidth="1" strokeDasharray="3,2"/>)}
-        {/* S3 Raw Zone */}
-        <rect x="20" y="70" width="370" height="34" fill="rgba(19,214,193,.08)" stroke="#13d6c1" strokeWidth="1" rx="5"/>
-        <text x="205" y="84" fill="#13d6c1" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">S3 — Raw Zone (Bronze)</text>
-        <text x="205" y="96" fill="#3a3660" fontSize="7.5" textAnchor="middle" fontFamily="DM Mono,monospace">s3://data-lake/raw/ · Parquet + CSV · Versioning enabled · Lifecycle → Glacier 90d</text>
-        {/* Arrow to Glue */}
-        <path d="M205 104 V124" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#af)" className="flow-arrow"/>
-        {/* Glue */}
-        <rect x="140" y="124" width="130" height="30" fill="rgba(255,153,0,.1)" stroke="#ff9900" strokeWidth="1" rx="5"/>
-        <text x="205" y="137" fill="#ff9900" fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">AWS Glue ETL</text>
-        <text x="205" y="148" fill="#3a3660" fontSize="7.5" textAnchor="middle" fontFamily="DM Mono,monospace">Crawlers → Catalog · PySpark transform</text>
-        {/* Arrow to S3 Silver */}
-        <path d="M205 154 V173" stroke="#c792ea" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ag)" className="flow-arrow"/>
-        {/* S3 Curated */}
-        <rect x="20" y="173" width="175" height="22" fill="rgba(199,146,234,.08)" stroke="#c792ea" strokeWidth="1" rx="4"/>
-        <text x="107" y="187" fill="#c792ea" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">S3 Curated (Silver/Gold)</text>
-        {/* Athena */}
-        <rect x="215" y="173" width="90" height="22" fill="rgba(19,214,193,.08)" stroke="#13d6c1" strokeWidth="1" rx="4"/>
-        <text x="260" y="187" fill="#13d6c1" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">Athena SQL</text>
-        {/* QuickSight */}
-        <rect x="315" y="173" width="90" height="22" fill="rgba(16,185,129,.08)" stroke="#10b981" strokeWidth="1" rx="4"/>
-        <text x="360" y="187" fill="#10b981" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">QuickSight</text>
-        <path d="M107 173 V162 H205" stroke="#c792ea" strokeWidth="1" strokeDasharray="3,2" opacity=".5"/>
-        <path d="M260 173 V162 H230" stroke="#13d6c1" strokeWidth="1" strokeDasharray="3,2" opacity=".5"/>
-        <path d="M350 184 L315 184" stroke="#10b981" strokeWidth="1" strokeDasharray="3,2" opacity=".5"/>
-        <defs>
-          <marker id="af" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#ff9900"/></marker>
-          <marker id="ag" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#c792ea"/></marker>
-        </defs>
-      </svg>
-      <Tip text="Use S3 lifecycle to move raw data to Glacier after 90 days. Keep curated Parquet in Standard-IA. Athena on partitioned Parquet costs ~90% less than on raw CSV." />
-      <Err text="Skipping the Glue Data Catalog. Without it, Athena can't discover table schemas — you'll write manual DDL for every table." />
-    </div>
-  );
-}
-
-function ArchServerless() {
-  return (
-    <div className="card">
-      <SubTitle>Serverless API: API Gateway + Lambda + DynamoDB</SubTitle>
-      <Analogy text="API Gateway is the front desk receptionist. Lambda is the staff member who processes your request. DynamoDB is the filing cabinet they retrieve data from. The whole office scales automatically — hire more staff only when needed." />
-      <svg viewBox="0 0 520 130" style={{width:'100%',display:'block',margin:'.85rem 0'}}>
-        <rect width="520" height="130" fill="#0d0b28" rx="8"/>
-        {[
-          {x:20,y:50,w:90,h:36,l:'Client',s:'Browser / App',c:'#8b86a8'},
-          {x:140,y:50,w:90,h:36,l:'API Gateway',s:'REST / HTTP API',c:'#ff9900'},
-          {x:260,y:50,w:90,h:36,l:'Lambda',s:'Business Logic',c:'#c792ea'},
-          {x:380,y:20,w:90,h:36,l:'DynamoDB',s:'Primary DB',c:'#13d6c1'},
-          {x:380,y:80,w:90,h:36,l:'S3',s:'Files / Assets',c:'#4ec9b0'},
-        ].map((n,i) => (
-          <g key={i}>
-            <rect x={n.x} y={n.y} width={n.w} height={n.h} fill="rgba(29,8,94,.5)" stroke={n.c} strokeWidth="1" rx="5"/>
-            <text x={n.x+n.w/2} y={n.y+14} fill={n.c} fontSize="9" textAnchor="middle" fontFamily="DM Mono,monospace" fontWeight="600">{n.l}</text>
-            <text x={n.x+n.w/2} y={n.y+25} fill="#3a3660" fontSize="7.5" textAnchor="middle" fontFamily="DM Mono,monospace">{n.s}</text>
-          </g>
-        ))}
-        <path d="M110 68 H140" stroke="#ff9900" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ah)" className="flow-arrow"/>
-        <path d="M230 68 H260" stroke="#c792ea" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ai)" className="flow-arrow"/>
-        <path d="M350 60 L380 38" stroke="#13d6c1" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ah)" className="flow-arrow"/>
-        <path d="M350 76 L380 92" stroke="#4ec9b0" strokeWidth="1.5" strokeDasharray="4,2" markerEnd="url(#ah)" className="flow-arrow"/>
-        <defs>
-          <marker id="ah" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#13d6c1"/></marker>
-          <marker id="ai" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5 z" fill="#c792ea"/></marker>
-        </defs>
-        <text x="260" y="122" fill="#3a3660" fontSize="8" textAnchor="middle" fontFamily="DM Mono,monospace">Zero infrastructure management · Scales from 0 to 10,000 concurrent requests</text>
-      </svg>
-      <Tip text="Use Lambda Powertools for structured logging, tracing, and metrics. Reduces boilerplate and makes CloudWatch dashboards useful." />
-      <Err text="No WAF in front of API Gateway in production. Without WAF, your Lambda is exposed to SQL injection, bot traffic, and rate limit abuse." />
-    </div>
-  );
-}
-
-function ArchML() {
-  return (
-    <div className="card">
-      <SubTitle>ML Pipeline with SageMaker</SubTitle>
-      <Analogy text="SageMaker is an ML factory floor. S3 supplies the raw materials (data). SageMaker Training is the production line. The Model Registry is quality control. Endpoints are the shipping dock — they serve predictions to your applications." />
-      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))',gap:'.6rem',margin:'.85rem 0'}}>
-        {[
-          {step:'1',label:'Data Prep',svc:'S3 + Glue',icon:'📂',c:'#8b86a8'},
-          {step:'2',label:'Training',svc:'SageMaker Training',icon:'🧠',c:'#ff9900'},
-          {step:'3',label:'Evaluation',svc:'SageMaker Experiments',icon:'📊',c:'#c792ea'},
-          {step:'4',label:'Registry',svc:'Model Registry',icon:'📋',c:'#13d6c1'},
-          {step:'5',label:'Deploy',svc:'SageMaker Endpoint',icon:'🚀',c:'#6ee7b7'},
-        ].map((s,i) => (
-          <div key={i} style={{background:'#0d0b28',border:`1px solid ${s.c}30`,borderRadius:8,padding:'.7rem',textAlign:'center'}}>
-            <div style={{fontSize:'1.1rem',marginBottom:'.3rem'}}>{s.icon}</div>
-            <div className="step-pill" style={{margin:'0 auto .4rem'}}>{s.step}</div>
-            <div style={{fontWeight:700,fontSize:'.8rem',color:s.c,marginBottom:'.2rem'}}>{s.label}</div>
-            <div style={{fontSize:'.72rem',color:'#3a3660',fontFamily:'DM Mono,monospace'}}>{s.svc}</div>
-          </div>
-        ))}
-      </div>
-      <CostBadge label="SageMaker ml.m5.xlarge training: ~$0.23/hr · Endpoint ml.m5.large: ~$0.115/hr" />
-      <Tip text="Use SageMaker Pipelines to version your entire ML workflow as code. Re-runs become one CLI command." />
-      <Err text="Training on SageMaker Notebook instances instead of dedicated Training Jobs. Notebooks are expensive and can't be stopped automatically when training completes." />
-    </div>
-  );
-}
-
-function TabCases() {
-  const cases = [
-    {title:'E-commerce Analytics Pipeline', sector:'Retail / E-commerce', icon:'🛒',
-     problem:'Marketing team needs daily campaign ROI dashboards from 5M daily transaction events across 12 ad platforms.',
-     arch:['Kinesis Firehose collects ad platform events → S3 raw zone','Glue job (daily 2am) normalises schemas → S3 curated Parquet','Athena queries curated zone — no ETL to Redshift for <100GB/day','QuickSight dashboard pulls from Athena via SPICE for sub-second BI'],
-     cost:'~$180/mo: Firehose $40 + Glue $30 + S3 $15 + Athena $50 + QuickSight $45',
-     gdpr:'Data residency: eu-west-1 only. S3 bucket policy blocks cross-region replication. Glue job masks PII (email → SHA-256 hash) before curated zone.',
-     win:'Replaced manual Excel consolidation (3h/day analyst time) with automated pipeline.'},
-    {title:'Serverless Anomaly Detection for Ad Spend', sector:'Marketing Operations', icon:'🚨',
-     problem:'Detect ad campaign budget anomalies in real time — alert team within 60 seconds of spend deviation >25%.',
-     arch:['EventBridge Scheduler triggers Lambda every 5 minutes','Lambda calls Marketing API (Google/Meta), compares spend vs yesterday','If deviation >25%: SNS topic → Email + Slack webhook','CloudWatch Logs stores all checks for audit trail'],
-     cost:'~$8/mo: Lambda $1 + EventBridge $0.50 + SNS $1.50 + CloudWatch $5',
-     gdpr:'No personal data processed. Aggregate spend data only. No GDPR applicability.',
-     win:'Caught a £12,000 runaway Google Ads campaign 8 minutes after budget error. Saved from full-day overbilling.'},
-    {title:'GDPR-Compliant Customer Data Platform', sector:'MarTech / Privacy', icon:'🔒',
-     problem:'Consolidate customer data from 8 sources while ensuring GDPR right-to-erasure can be fulfilled in <72 hours.',
-     arch:['All data enters via API Gateway → Lambda → DynamoDB (single source of truth)','Customer ID as partition key — erasure = DeleteItem + S3 Lifecycle marker','Glue catalog maintains lineage: which S3 objects reference which customer IDs','Step Functions orchestrates erasure workflow: DynamoDB → S3 → Redshift → audit log'],
-     cost:'~$350/mo for 500K customers: DynamoDB $80 + S3 $25 + Glue $45 + Step Functions $10 + Redshift $190',
-     gdpr:'Full lineage tracking. Erasure SLA: 4h automated, 68h buffer before GDPR 72h deadline. Audit log in S3 with 7-year retention (legal basis: legitimate interest for compliance records).',
-     win:'First GDPR audit passed with zero findings. DPC compliance framework satisfied.'},
-  ];
-
-  return (
-    <div className="fade-up">
-      <SectionTitle>Real Cases</SectionTitle>
-      <p style={{color:'#8b86a8',fontSize:'.84rem',marginBottom:'1.1rem'}}>Architecture patterns grounded in real-world data and marketing scenarios. Costs are estimates for eu-west-1 (Dublin).</p>
-      {cases.map((c,i) => (
-        <CaseCard key={i} caseData={c} />
-      ))}
-    </div>
-  );
-}
-
-function CaseCard({caseData: c}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="card" style={{marginBottom:'.85rem'}}>
-      <div onClick={() => setOpen(!open)} style={{cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'flex-start'}}>
-        <div style={{display:'flex',gap:'.7rem',alignItems:'flex-start'}}>
-          <span style={{fontSize:'1.3rem'}}>{c.icon}</span>
-          <div>
-            <div style={{fontWeight:700,fontSize:'.9rem'}}>{c.title}</div>
-            <Badge color="navy">{c.sector}</Badge>
-          </div>
-        </div>
-        <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontSize:'.85rem',flexShrink:0,marginLeft:'.5rem'}}>{open ? '▲' : '▼'}</span>
-      </div>
-      {open && (
-        <div style={{marginTop:'.85rem'}}>
-          <div className="analogy-box" style={{marginBottom:'.7rem'}}>
-            <span style={{color:'#13d6c1',fontWeight:600,fontSize:'.75rem',letterSpacing:'.06em',textTransform:'uppercase',marginRight:'.5rem'}}>🎯 Problem</span>
-            {c.problem}
-          </div>
-          <SubTitle>Architecture</SubTitle>
-          <ol style={{paddingLeft:'1rem',display:'flex',flexDirection:'column',gap:'.35rem',marginBottom:'.7rem'}}>
-            {c.arch.map((step,i) => (
-              <li key={i} style={{fontSize:'.82rem',color:'#c8c5e0',lineHeight:1.55}}>
-                <span style={{color:'#13d6c1',fontFamily:'DM Mono,monospace',fontWeight:700,marginRight:'.4rem'}}>{i+1}.</span>{step}
-              </li>
-            ))}
-          </ol>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'.6rem'}}>
-            <div className="svc-box">
-              <div className="svc-label">Cost (monthly)</div>
-              <p style={{fontSize:'.78rem',color:'#ff9900',fontFamily:'DM Mono,monospace'}}>{c.cost}</p>
-            </div>
-            <div className="svc-box">
-              <div className="svc-label">GDPR / Compliance</div>
-              <p style={{fontSize:'.78rem',color:'#6ee7b7'}}>{c.gdpr}</p>
-            </div>
-          </div>
-          <div className="tip-box" style={{marginTop:'.7rem'}}>
-            <span style={{fontWeight:700,marginRight:'.4rem'}}>🏆 Business outcome:</span>{c.win}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function TabCheatSheet() {
-  const [filter, setFilter] = useState('all');
-  const categories = ['all','compute','storage','data','messaging','ml','monitoring'];
-  const services = [
-    {n:'Lambda',cat:'compute',use:'Event-driven serverless functions',arn:'arn:aws:lambda:eu-west-1:ACCT:function:NAME',cli:'aws lambda invoke --function-name NAME out.json'},
-    {n:'EC2',cat:'compute',use:'Virtual machines, persistent workloads',arn:'arn:aws:ec2:eu-west-1:ACCT:instance/i-ID',cli:'aws ec2 describe-instances --filters Name=instance-state-name,Values=running'},
-    {n:'ECS',cat:'compute',use:'Container orchestration (AWS-native)',arn:'arn:aws:ecs:eu-west-1:ACCT:cluster/NAME',cli:'aws ecs list-tasks --cluster NAME'},
-    {n:'EKS',cat:'compute',use:'Managed Kubernetes',arn:'arn:aws:eks:eu-west-1:ACCT:cluster/NAME',cli:'aws eks update-kubeconfig --name CLUSTER'},
-    {n:'Fargate',cat:'compute',use:'Serverless containers (no EC2 management)',arn:'(via ECS/EKS task definition)',cli:'aws ecs run-task --cluster NAME --launch-type FARGATE'},
-    {n:'S3',cat:'storage',use:'Object storage, data lake, static hosting',arn:'arn:aws:s3:::BUCKET-NAME',cli:'aws s3 cp file.csv s3://bucket/prefix/ --sse aws:kms'},
-    {n:'EBS',cat:'storage',use:'Block storage for EC2 instances',arn:'arn:aws:ec2:eu-west-1:ACCT:volume/vol-ID',cli:'aws ec2 create-volume --size 50 --volume-type gp3 --availability-zone eu-west-1a'},
-    {n:'EFS',cat:'storage',use:'Shared NFS file system for EC2',arn:'arn:aws:elasticfilesystem:eu-west-1:ACCT:file-system/fs-ID',cli:'aws efs create-file-system --performance-mode generalPurpose'},
-    {n:'RDS',cat:'data',use:'Managed relational DB (MySQL, PostgreSQL, SQL Server)',arn:'arn:aws:rds:eu-west-1:ACCT:db:INSTANCE',cli:'aws rds describe-db-instances --db-instance-identifier NAME'},
-    {n:'Aurora',cat:'data',use:'MySQL/PostgreSQL compatible, 5x faster than RDS',arn:'arn:aws:rds:eu-west-1:ACCT:cluster:NAME',cli:'aws rds create-db-cluster --engine aurora-postgresql'},
-    {n:'DynamoDB',cat:'data',use:'Serverless key-value / document DB',arn:'arn:aws:dynamodb:eu-west-1:ACCT:table/NAME',cli:'aws dynamodb get-item --table-name NAME --key \'{"id":{"S":"123"}}\''},
-    {n:'Redshift',cat:'data',use:'Columnar data warehouse for analytics',arn:'arn:aws:redshift:eu-west-1:ACCT:cluster:NAME',cli:'aws redshift describe-clusters --cluster-identifier NAME'},
-    {n:'Glue',cat:'data',use:'Managed ETL + Data Catalog',arn:'arn:aws:glue:eu-west-1:ACCT:job/NAME',cli:'aws glue start-job-run --job-name NAME'},
-    {n:'Athena',cat:'data',use:'SQL queries directly on S3',arn:'arn:aws:athena:eu-west-1:ACCT:workgroup/primary',cli:'aws athena start-query-execution --query-string "SELECT * FROM table LIMIT 10"'},
-    {n:'Kinesis Streams',cat:'messaging',use:'Real-time event streaming',arn:'arn:aws:kinesis:eu-west-1:ACCT:stream/NAME',cli:'aws kinesis put-record --stream-name NAME --data payload --partition-key pk1'},
-    {n:'Kinesis Firehose',cat:'messaging',use:'Managed streaming delivery to S3/Redshift',arn:'arn:aws:firehose:eu-west-1:ACCT:deliverystream/NAME',cli:'aws firehose put-record --delivery-stream-name NAME --record Data=base64'},
-    {n:'SQS',cat:'messaging',use:'Message queue for async processing',arn:'arn:aws:sqs:eu-west-1:ACCT:QUEUE-NAME',cli:'aws sqs send-message --queue-url URL --message-body "hello"'},
-    {n:'SNS',cat:'messaging',use:'Pub/Sub notification broadcast',arn:'arn:aws:sns:eu-west-1:ACCT:TOPIC-NAME',cli:'aws sns publish --topic-arn ARN --message "alert"'},
-    {n:'Step Functions',cat:'messaging',use:'Serverless workflow orchestration',arn:'arn:aws:states:eu-west-1:ACCT:stateMachine:NAME',cli:'aws stepfunctions start-execution --state-machine-arn ARN'},
-    {n:'SageMaker',cat:'ml',use:'End-to-end ML platform (training, deployment)',arn:'arn:aws:sagemaker:eu-west-1:ACCT:endpoint/NAME',cli:'aws sagemaker list-training-jobs --status-equals Completed'},
-    {n:'CloudWatch',cat:'monitoring',use:'Metrics, logs, alarms, dashboards',arn:'arn:aws:logs:eu-west-1:ACCT:log-group:/aws/lambda/NAME',cli:'aws logs tail /aws/lambda/FN-NAME --follow'},
-    {n:'CloudTrail',cat:'monitoring',use:'API audit log for compliance (GDPR)',arn:'arn:aws:cloudtrail:eu-west-1:ACCT:trail/NAME',cli:'aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=DeleteBucket'},
-    {n:'IAM',cat:'monitoring',use:'Identity, access, roles, policies',arn:'arn:aws:iam::ACCT:role/ROLE-NAME',cli:'aws iam get-account-authorization-details --filter Role'},
-    {n:'VPC',cat:'monitoring',use:'Private network, subnets, security groups',arn:'arn:aws:ec2:eu-west-1:ACCT:vpc/vpc-ID',cli:'aws ec2 describe-vpcs'},
-  ];
-
-  const filtered = filter === 'all' ? services : services.filter(s => s.cat === filter);
-
-  return (
-    <div className="fade-up">
-      <SectionTitle>Cheat Sheet — 24 Core Services</SectionTitle>
-      <div className="tab-scroll" style={{marginBottom:'1rem'}}>
-        <div style={{display:'flex',gap:'.35rem',minWidth:'max-content'}}>
-          {categories.map(c => (
-            <button key={c} onClick={() => setFilter(c)}
-              style={{background: filter===c ? '#1d085e':'transparent',border:`1px solid ${filter===c ? 'rgba(19,214,193,.4)':'#1e1b46'}`,borderRadius:6,padding:'.3rem .7rem',color: filter===c ? '#13d6c1':'#8b86a8',cursor:'pointer',fontSize:'.75rem',fontFamily:'Sora,sans-serif',transition:'all .17s',textTransform:'capitalize'}}>
-              {c}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(260px,1fr))',gap:'.65rem'}}>
-        {filtered.map(s => (
-          <div key={s.n} className="cs-card">
-            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'.3rem'}}>
-              <span className="cs-fn">{s.n}</span>
-              <Badge color="navy">{s.cat}</Badge>
-            </div>
-            <p style={{fontSize:'.78rem',color:'#8b86a8',marginBottom:'.45rem'}}>{s.use}</p>
-            <div className="code-block" style={{padding:'.5rem .7rem',fontSize:'.7rem'}}>
-              <div><span className="aws-arn">{s.arn}</span></div>
-              <div style={{marginTop:'.3rem'}}><span className="aws-cmd">{s.cli}</span></div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ══════════════════════════════════════════════
-   PHASE 5 — CALCULATOR + CLOUD COMPARE + QUIZ
-══════════════════════════════════════════════ */
-
-/* Inject into TabCosts — extend via cloud compare table + calculator */
-function CostCalculator() {
-  const [invocations, setInvocations] = useState(5);
-  const [durationMs, setDurationMs] = useState(500);
-  const [memoryMb, setMemoryMb] = useState(512);
-  const [ec2Hours, setEc2Hours] = useState(730);
-
-  const invM = invocations * 1_000_000;
-  const gbSec = (memoryMb / 1024) * (durationMs / 1000) * invM;
-
-  const lambdaCost = Math.max(0, (invM - 1_000_000) * 0.0000002) + Math.max(0, (gbSec - 400_000) * 0.0000166667);
-  const ec2Cost = ec2Hours * 0.0152; // t3.micro on-demand eu-west-1
-  const fargateCost = (durationMs / 3600000) * invM * (0.04048 + 0.004445 * (memoryMb/1024));
-
-  const fmt = v => v < 0.01 ? '<$0.01' : `$${v.toFixed(2)}`;
-
-  return (
-    <div className="card" style={{marginTop:'1rem'}}>
-      <SubTitle>Cost Calculator: Lambda vs EC2 t3.micro vs Fargate</SubTitle>
-      <p style={{color:'#8b86a8',fontSize:'.82rem',marginBottom:'.85rem'}}>Adjust the sliders to model a real workload. Prices based on eu-west-1 (Dublin) on-demand rates.</p>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:'1rem',marginBottom:'1rem'}}>
-        {[
-          {label:`Invocations/mo: ${invocations}M`,min:0.1,max:100,step:0.1,val:invocations,set:setInvocations},
-          {label:`Avg duration: ${durationMs}ms`,min:50,max:15000,step:50,val:durationMs,set:setDurationMs},
-          {label:`Memory: ${memoryMb}MB`,min:128,max:3008,step:128,val:memoryMb,set:setMemoryMb},
-          {label:`EC2 hours/mo: ${ec2Hours}h`,min:10,max:730,step:10,val:ec2Hours,set:setEc2Hours},
-        ].map((s,i) => (
-          <div key={i}>
-            <div style={{display:'flex',justifyContent:'space-between',fontSize:'.78rem',color:'#8b86a8',marginBottom:'.4rem',fontFamily:'DM Mono,monospace'}}>{s.label}</div>
-            <input type="range" min={s.min} max={s.max} step={s.step} value={s.val} onChange={e => s.set(Number(e.target.value))}/>
-          </div>
-        ))}
-      </div>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'.7rem'}}>
-        {[
-          {name:'Lambda',cost:lambdaCost,icon:'λ',color:'#13d6c1',note:'Scales to 0. Free tier applies.'},
-          {name:'EC2 t3.micro',cost:ec2Cost,icon:'🖥',color:'#ff9900',note:`On-demand. ${ec2Hours}h/mo running.`},
-          {name:'Fargate',cost:fargateCost,icon:'🐳',color:'#4285f4',note:'Per-task CPU+memory billing.'},
-        ].map((s,i) => (
-          <div key={i} style={{background:'#0d0b28',border:`1px solid ${s.color}40`,borderRadius:8,padding:'.85rem',textAlign:'center'}}>
-            <div style={{fontSize:'1.4rem',marginBottom:'.3rem'}}>{s.icon}</div>
-            <div style={{fontWeight:700,color:s.color,fontSize:'.88rem',marginBottom:'.2rem'}}>{s.name}</div>
-            <div style={{fontSize:'1.5rem',fontWeight:800,color:'#e8e6f0',fontFamily:'DM Mono,monospace',margin:'.4rem 0'}}>{fmt(s.cost)}</div>
-            <div style={{fontSize:'.72rem',color:'#3a3660'}}>per month</div>
-            <div style={{fontSize:'.74rem',color:'#8b86a8',marginTop:'.4rem'}}>{s.note}</div>
-          </div>
-        ))}
-      </div>
-      <Tip text="Lambda wins at low to medium invocations with short duration. EC2 wins for 24/7 steady workloads. Fargate wins for containerized batch tasks that run occasionally." />
-    </div>
-  );
-}
-
-function CloudCompareTable() {
-  const criteria = [
-    {criterion:'Data & Analytics ecosystem',aws:'Glue, Athena, Redshift, Kinesis — most mature',gcp:'BigQuery is the strongest analytics warehouse on any cloud',azure:'Synapse Analytics + Data Factory — tight Microsoft integration',winner:'gcp'},
-    {criterion:'ML/AI native tooling',aws:'SageMaker (full MLOps), Bedrock (foundation models)',gcp:'Vertex AI, TPUs, best for custom model research',azure:'Azure ML, OpenAI partnership (GPT-4 exclusive)',winner:'tie'},
-    {criterion:'Microsoft / Office 365 integration',aws:'Limited native integration',gcp:'Limited native integration',azure:'Native: Azure AD, Teams, Power BI, SharePoint',winner:'azure'},
-    {criterion:'Data egress pricing (EU)',aws:'$0.09/GB first 10TB from eu-west-1',gcp:'$0.08/GB — slightly cheaper, free in some services',azure:'$0.087/GB — comparable',winner:'gcp'},
-    {criterion:'GDPR / EU data residency',aws:'eu-west-1 (Dublin) + eu-central-1 (Frankfurt). DPC jurisdiction.',gcp:'europe-west1 (Belgium), europe-north1 (Finland). GDPR certified.',azure:'North Europe (Dublin), West Europe (Amsterdam). GDPR DPA standard.',winner:'tie'},
-    {criterion:'Serverless compute',aws:'Lambda — most ecosystem, 15min limit, best integrations',gcp:'Cloud Run — more flexible (any container, no timeout)',azure:'Azure Functions — good .NET integration',winner:'gcp'},
-    {criterion:'Market maturity & enterprise adoption',aws:'Largest market share (~31%). Most enterprise tooling.',gcp:'Fastest growing. Strongest in data-native companies.',azure:'Second largest. Dominant in enterprise Microsoft shops.',winner:'aws'},
-    {criterion:'Ireland / EU presence',aws:'Primary EU GDPR anchor. DPC in Dublin regulates AWS EU.',gcp:'European HQ in Dublin. EMEA hub.',azure:'Two Irish regions (Dublin + unnamed). EMEA engineering hub.',winner:'tie'},
-  ];
-
-  return (
-    <div className="card" style={{marginTop:'1rem'}}>
-      <SubTitle>AWS vs GCP vs Azure — Decision Framework</SubTitle>
-      <p style={{color:'#8b86a8',fontSize:'.82rem',marginBottom:'.85rem'}}>Objective criteria for cloud selection. Not vendor advocacy.</p>
-      <div className="tab-scroll">
-        <table className="dt">
-          <thead>
-            <tr>
-              <th>Criterion</th>
-              <th style={{color:'#ff9900'}}>AWS</th>
-              <th style={{color:'#4285f4'}}>GCP</th>
-              <th style={{color:'#0089d6'}}>Azure</th>
-              <th>Edge</th>
-            </tr>
-          </thead>
-          <tbody>
-            {criteria.map((r,i) => (
-              <tr key={i}>
-                <td style={{color:'#c8c5e0',fontFamily:'Sora,sans-serif',fontSize:'.77rem'}}>{r.criterion}</td>
-                <td style={{color: r.winner==='aws' ? '#ff9900':'#8b86a8',fontWeight: r.winner==='aws' ? 700:400}}>{r.aws}</td>
-                <td style={{color: r.winner==='gcp' ? '#4285f4':'#8b86a8',fontWeight: r.winner==='gcp' ? 700:400}}>{r.gcp}</td>
-                <td style={{color: r.winner==='azure' ? '#0089d6':'#8b86a8',fontWeight: r.winner==='azure' ? 700:400}}>{r.azure}</td>
-                <td style={{textAlign:'center'}}>
-                  {r.winner==='aws' ? <Badge color="orange">AWS</Badge> : r.winner==='gcp' ? <span style={{color:'#4285f4',fontSize:'.72rem',fontFamily:'DM Mono,monospace',fontWeight:700}}>GCP</span> : r.winner==='azure' ? <span style={{color:'#0089d6',fontSize:'.72rem',fontFamily:'DM Mono,monospace',fontWeight:700}}>Azure</span> : <Badge color="navy">Tie</Badge>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
-/* Override TabCosts to include calculator + compare */
-const TabCostsOriginal = TabCosts;
-function TabCosts() {
-  return (
-    <div className="fade-up">
-      <SectionTitle>Costs & Optimization</SectionTitle>
-      <Analogy text="AWS Cost Explorer is your bank statement. Trusted Advisor is a financial advisor who checks if you're leaving money on the table. Savings Plans are like a gym membership — commit to spending $X/hr over 1-3 years, pay up to 66% less." />
-
-      {/* Pricing models */}
-      <div className="card" style={{marginBottom:'1rem'}}>
-        <SubTitle>Pricing Models Compared</SubTitle>
-        <div className="tab-scroll">
-          <table className="dt">
-            <thead><tr><th>Model</th><th>Commitment</th><th>Discount</th><th>Best For</th><th>Risk</th></tr></thead>
-            <tbody>
-              {[
-                {m:'On-Demand',commit:'None',disc:'0%',use:'Dev, spiky, unpredictable',risk:'Highest unit cost'},
-                {m:'Savings Plans (Compute)',commit:'1 or 3 yr hourly spend',disc:'up to 66%',use:'Stable baseline workloads',risk:'Unused if workload shrinks'},
-                {m:'Reserved Instances (Standard)',commit:'1 or 3 yr specific instance',disc:'up to 72%',use:'Steady-state, known size',risk:'Inflexible on instance type'},
-                {m:'Spot Instances',commit:'None (interruptible)',disc:'up to 90%',use:'Batch jobs, ML training, stateless workers',risk:'2-min interruption notice'},
-                {m:'Dedicated Hosts',commit:'On-demand or reserved',disc:'~30% vs On-Demand',use:'License-bound software, compliance',risk:'Highest per-unit cost'},
-              ].map((r,i) => (
-                <tr key={i}>
-                  <td style={{color:'#13d6c1',fontWeight:600}}>{r.m}</td>
-                  <td style={{color:'#8b86a8'}}>{r.commit}</td>
-                  <td style={{color:'#6ee7b7'}}>{r.disc}</td>
-                  <td style={{color:'#c8c5e0'}}>{r.use}</td>
-                  <td style={{color:'#fca5a5'}}>{r.risk}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <Err text="Buying 3-year Reserved Instances for a startup. Compute Savings Plans cover any EC2/Lambda/Fargate — far more flexible for evolving architectures." />
-        <Tip text="Tag everything: Environment, Team, Project, CostCenter. AWS Cost Explorer becomes 10x more actionable with consistent tagging." />
-      </div>
-
-      {/* Cost tools */}
-      <div className="card" style={{marginBottom:'1rem'}}>
-        <SubTitle>Cost Governance Tools</SubTitle>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:'.7rem'}}>
-          {[
-            {name:'Cost Explorer',icon:'📈',desc:'Visualize costs by service, tag, region, or time. Forecasts next 12 months.',tip:'Filter by tag:CostCenter to allocate charges per team.'},
-            {name:'Budgets',icon:'🎯',desc:'Set spending alerts by account, service, or tag. Trigger SNS or email notifications.',tip:'Create separate budgets per environment: prod, dev, staging.'},
-            {name:'Trusted Advisor',icon:'🔍',desc:'Automated checks for cost, security, performance, fault tolerance. Identifies idle EC2 and open S3 buckets.',tip:'Business/Enterprise support required for full checks.'},
-            {name:'Compute Optimizer',icon:'⚡',desc:'ML-powered right-sizing recommendations for EC2, Lambda, EBS from 14 days of CloudWatch metrics.',tip:'Can identify 30-40% overprovisioning in typical accounts.'},
-          ].map((t,i) => (
-            <div key={i} className="svc-box">
-              <div style={{fontSize:'1.1rem',marginBottom:'.4rem'}}>{t.icon}</div>
-              <div className="svc-label">{t.name}</div>
-              <p style={{fontSize:'.78rem',color:'#8b86a8',marginBottom:'.4rem'}}>{t.desc}</p>
-              <div className="tip-box" style={{marginTop:0}}><span style={{fontWeight:700,marginRight:'.4rem'}}>✓</span>{t.tip}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <CostCalculator />
-      <CloudCompareTable />
-    </div>
-  );
-}
-
-/* ── QUIZ ── */
-function TabQuiz() {
-  const questions = [
-    {q:'Your Lambda function processes S3 events. It needs to write results to DynamoDB. What is the correct way to grant permissions?',
-     opts:['Hardcode AWS credentials in the Lambda environment variables','Attach an IAM Role with a least-privilege policy to the Lambda execution role','Create an IAM User and share the access key via SSM Parameter Store','Grant AdministratorAccess to the Lambda function'],
-     ans:1, exp:'IAM Roles are the correct mechanism for service-to-service permissions. Hardcoded credentials are a critical security failure — they get committed to git and exposed in CloudTrail logs. Always use execution roles with the minimum permissions required.'},
-    {q:'You need to query 5TB of historical campaign data in S3 once per month for a board report. Which approach minimises cost?',
-     opts:['Load data into RDS and run SQL queries','Use Athena directly on S3 with data in Parquet format, partitioned by month','Spin up a Redshift cluster for the queries, then delete it','Use EMR Spark cluster for the monthly query'],
-     ans:1, exp:'Athena on partitioned Parquet is the optimal choice here. Athena charges $5/TB scanned — but partitioning reduces scanned data dramatically (only the relevant month is read). Converting CSV to Parquet can reduce scan volume by 85-90%. For once-monthly queries, there is no reason to maintain a persistent Redshift cluster.'},
-    {q:'A marketing campaign generates 50,000 events per second at peak. You need sub-second delivery to a Lambda function for real-time scoring. What is the correct architecture?',
-     opts:['50,000 direct Lambda invocations per second','Kinesis Data Streams (sharded appropriately) → Lambda event source mapping','SQS FIFO queue → Lambda (polling)','API Gateway → Lambda with throttling disabled'],
-     ans:1, exp:'Kinesis Data Streams with Lambda event source mapping is designed exactly for this pattern. Each shard handles 1,000 records/sec — 50 shards would handle this load. SQS would also work but lacks per-partition ordering. Direct Lambda invocations at this rate would hit concurrency limits and become extremely expensive.'},
-    {q:'Your company stores customer PII in S3 in eu-west-1 under GDPR. A colleague configures Cross-Region Replication to us-east-1 for redundancy. What is the GDPR implication?',
-     opts:['No issue — AWS encrypts data at rest','This constitutes a transfer of personal data to a third country (USA) — a potential GDPR Article 46 violation without adequate safeguards','AWS handles GDPR compliance automatically across all regions','Replication is fine as long as the bucket is private'],
-     ans:1, exp:'Under GDPR, transferring EU personal data to the USA requires adequate safeguards (Article 46) — Standard Contractual Clauses (SCCs) or an adequacy decision. The AWS Data Processing Addendum includes SCCs, but your legal team must confirm this covers your specific use case. For high-risk data (health, financial), additional safeguards like pseudonymisation before replication may be required. Ireland\'s DPC enforces this strictly.'},
-    {q:'You have a Lambda function with a 128MB memory allocation that processes 10M events/month, each taking 800ms. You increase memory to 512MB and processing time drops to 200ms. Which configuration costs less?',
-     opts:['128MB / 800ms — less memory is always cheaper','512MB / 200ms — same total GB-seconds','They cost exactly the same','512MB / 200ms — costs less because Lambda pricing is per GB-second'],
-     ans:3, exp:'Lambda charges per GB-second. 128MB × 0.8s × 10M = 1,024,000 GB-s. 512MB × 0.2s × 10M = 1,024,000 GB-s. The cost is identical in GB-seconds! But the 512MB version is 4x faster, has lower cold start probability, and likely serves downstream systems more responsively. Memory optimisation in Lambda is not always a cost tradeoff — it can be a free performance upgrade.'},
-  ];
-
-  const [idx, setIdx] = useState(0);
-  const [selected, setSelected] = useState(null);
-  const [score, setScore] = useState(0);
-  const [done, setDone] = useState(false);
-  const [answers, setAnswers] = useState([]);
-
-  const q = questions[idx];
-
-  const pick = (i) => {
-    if (selected !== null) return;
-    setSelected(i);
-    const correct = i === q.ans;
-    if (correct) setScore(s => s+1);
-    setAnswers(prev => [...prev, {q: q.q, selected: i, correct, ans: q.ans}]);
-  };
-
-  const next = () => {
-    if (idx < questions.length - 1) { setIdx(i => i+1); setSelected(null); }
-    else setDone(true);
-  };
-
-  const reset = () => { setIdx(0); setSelected(null); setScore(0); setDone(false); setAnswers([]); };
-
-  if (done) return (
-    <div className="fade-up">
-      <SectionTitle>Quiz Results</SectionTitle>
-      <div className="card" style={{textAlign:'center',padding:'1.5rem',marginBottom:'1rem'}}>
-        <div style={{fontSize:'2.5rem',marginBottom:'.5rem'}}>{score>=4?'🏆':score>=3?'🎯':'📚'}</div>
-        <div style={{fontSize:'2rem',fontWeight:800,color:score>=4?'#13d6c1':score>=3?'#ff9900':'#fca5a5',fontFamily:'DM Mono,monospace'}}>{score}/{questions.length}</div>
-        <div style={{color:'#8b86a8',fontSize:'.85rem',marginTop:'.4rem'}}>{score===5?'Perfect. You think like a Solutions Architect.':score>=3?'Strong fundamentals. Review the explanations below.':'Review the Compute and Cost tabs and try again.'}</div>
-      </div>
-      {answers.map((a,i) => (
-        <div key={i} className="card" style={{marginBottom:'.7rem',borderColor: a.correct ? 'rgba(16,185,129,.3)':'rgba(239,68,68,.3)'}}>
-          <div style={{display:'flex',gap:'.5rem',alignItems:'flex-start',marginBottom:'.5rem'}}>
-            <span style={{fontSize:'1rem'}}>{a.correct ? '✅':'❌'}</span>
-            <span style={{fontSize:'.83rem',fontWeight:600}}>{a.q}</span>
-          </div>
-          <div style={{fontSize:'.8rem',color:'#8b86a8'}}>{questions[i].exp}</div>
-        </div>
-      ))}
-      <button className="btn-primary" onClick={reset} style={{marginTop:'.5rem'}}>↺ Retry quiz</button>
+  const Placeholder = ({name}) => (
+    <div className="card" style={{textAlign:'center',padding:'2rem',color:'#3a3660'}}>
+      <div style={{fontSize:'2rem',marginBottom:'.5rem'}}>🔧</div>
+      <div style={{fontFamily:'DM Mono,monospace',fontSize:'.85rem'}}>{name} — loading…</div>
     </div>
   );
 
-  return (
-    <div className="fade-up">
-      <SectionTitle>Quiz — AWS Architecture & Cost</SectionTitle>
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'.85rem'}}>
-        <span style={{color:'#3a3660',fontFamily:'DM Mono,monospace',fontSize:'.78rem'}}>Question {idx+1} of {questions.length}</span>
-        <div style={{display:'flex',gap:'.3rem'}}>
-          {questions.map((_,i) => <div key={i} style={{width:28,height:4,borderRadius:2,background: i<idx?'#13d6c1':i===idx?'rgba(19,214,193,.5)':'#1e1b46'}}/>)}
-        </div>
-      </div>
-      <div className="card" style={{marginBottom:'1rem'}}>
-        <p style={{fontWeight:600,fontSize:'.9rem',lineHeight:1.6,marginBottom:'1rem'}}>{q.q}</p>
-        <div style={{display:'flex',flexDirection:'column',gap:'.5rem'}}>
-          {q.opts.map((opt,i) => (
-            <button key={i} disabled={selected !== null}
-              className={`qopt${selected!==null ? (i===q.ans?' correct':i===selected?' wrong':''):''}`}
-              onClick={() => pick(i)}>{opt}</button>
-          ))}
-        </div>
-        {selected !== null && (
-          <div style={{marginTop:'.85rem'}}>
-            <div className={selected===q.ans ? 'tip-box' : 'error-box'}>
-              <span style={{fontWeight:700,marginRight:'.4rem'}}>{selected===q.ans ? '✓ Correct:':'✗ Explanation:'}</span>
-              {q.exp}
-            </div>
-            <button className="btn-primary" onClick={next} style={{marginTop:'.75rem'}}>
-              {idx < questions.length-1 ? 'Next question →' : 'See results'}
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* Register Quiz tab — override renderTab in App to pick it up */
-/* NOTE: Quiz is exposed as TabQuiz — App shell already handles default Placeholder
-   so we patch via naming convention. App.renderTab checks typeof TabQuiz. */
-
-/* ══════════════════════════════════════════════
-   APP SHELL
-══════════════════════════════════════════════ */
-function App() {
-  const [tab, setTab] = useState('fundamentals');
-
-  const renderTab = () => {
-    switch(tab) {
-      case 'fundamentals':   return typeof TabFundamentals   !== 'undefined' ? <TabFundamentals />   : <Placeholder name="Fundamentals" />;
-      case 'compute':        return typeof TabCompute        !== 'undefined' ? <TabCompute />        : <Placeholder name="Compute" />;
-      case 'storage':        return typeof TabStorage        !== 'undefined' ? <TabStorage />        : <Placeholder name="Storage & Data" />;
-      case 'pipeline':       return typeof TabPipeline       !== 'undefined' ? <TabPipeline />       : <Placeholder name="Data Pipeline" />;
-      case 'architectures':  return typeof TabArchitectures  !== 'undefined' ? <TabArchitectures />  : <Placeholder name="Architectures" />;
-      case 'costs':          return typeof TabCosts          !== 'undefined' ? <TabCosts />          : <Placeholder name="Costs" />;
-      case 'cases':          return typeof TabCases          !== 'undefined' ? <TabCases />          : <Placeholder name="Real Cases" />;
-      case 'cheatsheet':     return typeof TabCheatSheet     !== 'undefined' ? <TabCheatSheet />     : <Placeholder name="Cheat Sheet" />;
-      case 'quiz':           return typeof TabQuiz           !== 'undefined' ? <TabQuiz />           : <Placeholder name="Quiz" />;
-      default: return null;
-    }
-  };
-
-  return (
-    <div style={{maxWidth:900,margin:'0 auto',padding:'0 1rem 3rem'}}>
-      {/* HERO */}
-      <header style={{padding:'2rem 0 1.6rem'}}>
-        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'1.1rem',flexWrap:'wrap',gap:'.6rem'}}>
-           <div style={{display:'flex',gap:'1rem',alignItems:'center'}}>
-          <a href="https://valescabravo.github.io/" style={{display:'inline-flex',alignItems:'center',gap:'.4rem',color:'#8b86a8',fontSize:'.78rem',textDecoration:'none',fontFamily:'DM Mono,monospace',transition:'color .17s'}}
-             onMouseEnter={e=>e.currentTarget.style.color='#13d6c1'} onMouseLeave={e=>e.currentTarget.style.color='#8b86a8'}>
-            ← Portfolio
-          </a>
-          <a href="https://valescabravo.github.io/lab/" style={{display:'inline-flex',alignItems:'center',gap:'.4rem',color:'#8b86a8',fontSize:'.78rem',textDecoration:'none',fontFamily:'DM Mono,monospace',transition:'color .17s'}}
-       onMouseEnter={e=>e.currentTarget.style.color='#13d6c1'} onMouseLeave={e=>e.currentTarget.style.color='#8b86a8'}>
-      ← Back to the Lab
-          </a>
-        </div>
-        </div>
-        <div style={{display:'flex',alignItems:'center',gap:'1rem',marginBottom:'.5rem'}}>
-          <div style={{width:48,height:48,borderRadius:10,background:'linear-gradient(135deg,#ff9900,#ff6600)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.4rem',flexShrink:0}}>☁</div>
-          <div>
-            <h1 style={{fontSize:'clamp(1.35rem,4vw,1.75rem)',fontWeight:800,lineHeight:1.15,letterSpacing:'-.01em'}}>
-              AWS Analytics Lab
-            </h1>
-            <p style={{color:'#8b86a8',fontSize:'.83rem',marginTop:'.2rem'}}>Cloud data & analytics on AWS — from architecture decisions to cost optimization</p>
-          </div>
-        </div>
-      </header>
-
-      {/* NAV TABS */}
-      <nav className="tab-scroll" style={{marginBottom:'1.5rem'}}>
-        <div style={{display:'flex',gap:'.35rem',minWidth:'max-content',padding:'.25rem 0'}}>
-          {TABS.map(t => (
-            <button key={t.id} onClick={() => setTab(t.id)}
-              style={{background: tab===t.id ? '#1d085e' : 'transparent',
-                border: tab===t.id ? '1px solid rgba(19,214,193,.4)' : '1px solid #1e1b46',
-                borderRadius:7,padding:'.38rem .82rem',color: tab===t.id ? '#13d6c1' : '#8b86a8',
-                cursor:'pointer',fontSize:'.78rem',fontFamily:'Sora,sans-serif',fontWeight: tab===t.id ? 600 : 400,
-                whiteSpace:'nowrap',transition:'all .17s'}}
-              onMouseEnter={e=>{if(tab!==t.id){e.currentTarget.style.borderColor='rgba(19,214,193,.3)';e.currentTarget.style.color='#c8c5e0'}}}
-              onMouseLeave={e=>{if(tab!==t.id){e.currentTarget.style.borderColor='#1e1b46';e.currentTarget.style.color='#8b86a8'}}}
-            >{t.label}</button>
-          ))}
-        </div>
-      </nav>
-
-      {/* TAB CONTENT */}
-      <main className="fade-up" key={tab}>
-        {renderTab()}
-      </main>
-
-      {/* FOOTER */}
-      <footer style={{marginTop:'3rem',paddingTop:'1.2rem',borderTop:'1px solid #1e1b46',display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:'.5rem'}}>
-        <span style={{color:'#3a3660',fontSize:'.75rem',fontFamily:'DM Mono,monospace'}}>© 2026 Valesca Bravo — Interactive Lab</span>
-        <a href="https://valescabravo.github.io/" style={{color:'#3a3660',fontSize:'.75rem',fontFamily:'DM Mono,monospace',textDecoration:'none'}}
-           onMouseEnter={e=>e.currentTarget.style.color='#13d6c1'} onMouseLeave={e=>e.currentTarget.style.color='#3a3660'}>valescabravo.github.io</a>
-      </footer>
-    </div>
-  );
-}
-
-const Placeholder = ({name}) => (
-  <div className="card" style={{textAlign:'center',padding:'2rem',color:'#3a3660'}}>
-    <div style={{fontSize:'2rem',marginBottom:'.5rem'}}>🔧</div>
-    <div style={{fontFamily:'DM Mono,monospace',fontSize:'.85rem'}}>{name} — loading…</div>
-  </div>
-);
-
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-</script>
+  // ✅ Correct React 18 rendering
+  const root = ReactDOM.createRoot(document.getElementById('root'));
+  root.render(<App />);
+  </script>
 </body>
 </html>
